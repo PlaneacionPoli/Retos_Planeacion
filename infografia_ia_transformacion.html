@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transformación y Optimización de Procesos mediante IA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:#e8ecf1;display:flex;justify-content:center;align-items:flex-start;padding:16px;min-height:100vh;}
+
+  .slide{width:1536px;height:864px;background:#ffffff;border-radius:6px;overflow:hidden;position:relative;box-shadow:0 8px 40px rgba(0,0,0,0.10);display:flex;flex-direction:column;}
+
+  /* === HEADER === */
+  .header{display:flex;align-items:center;justify-content:space-between;padding:16px 28px 10px 28px;background:linear-gradient(135deg,#1e3a5f 0%,#2c5282 100%);flex-shrink:0;}
+  .header-left{display:flex;align-items:center;gap:14px;flex:1;}
+  .header-icon{width:44px;height:44px;background:linear-gradient(135deg,#60a5fa,#3b82f6);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px;letter-spacing:-0.5px;flex-shrink:0;}
+  .header-text h1{font-size:17px;font-weight:800;color:#ffffff;letter-spacing:-0.3px;line-height:1.15;}
+  .header-text h1 em{font-style:normal;color:#93c5fd;}
+  .header-text p{font-size:8.5px;color:#bfdbfe;line-height:1.4;margin-top:2px;max-width:680px;}
+  .header-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .h-metric{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:6px 14px;text-align:center;min-width:72px;}
+  .h-metric.big{background:linear-gradient(135deg,rgba(96,165,250,0.25),rgba(59,130,246,0.25));border-color:rgba(96,165,250,0.4);padding:6px 18px;}
+  .h-metric-val{font-size:20px;font-weight:900;color:#fff;line-height:1;}
+  .h-metric.big .h-metric-val{font-size:24px;}
+  .h-metric-lbl{font-size:7px;color:#93c5fd;text-transform:uppercase;letter-spacing:0.6px;margin-top:2px;font-weight:600;}
+  .h-badge{display:flex;align-items:center;gap:5px;background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.35);border-radius:20px;padding:5px 12px;font-size:8px;color:#6ee7b7;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+  .h-badge-dot{width:7px;height:7px;background:#34d399;border-radius:50%;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,0.5);}50%{box-shadow:0 0 0 5px rgba(52,211,153,0);}}
+
+  /* === BODY === */
+  .body-wrap{flex:1;display:flex;flex-direction:column;padding:12px 24px 8px 24px;min-height:0;overflow:hidden;}
+
+  /* === SECTION LABELS === */
+  .sec-label{font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .sec-label::after{content:'';flex:1;height:1px;background:#e2e8f0;}
+
+  /* === ROW 1: STAGES 1-4 === */
+  .stages-row{display:flex;gap:8px;margin-bottom:8px;flex-shrink:0;}
+  .stages-row.row2{margin-bottom:8px;}
+
+  .s-card{flex:1;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 10px 8px 10px;display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:0;}
+  .s-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+  .s-card.done-card::before{background:linear-gradient(90deg,#22c55e,#16a34a);}
+  .s-card.active-card::before{background:linear-gradient(90deg,#3b82f6,#2563eb);}
+  .s-card.pending-card::before{background:#cbd5e1;}
+  .s-card.hl-card{border-color:#bfdbfe;background:linear-gradient(135deg,#eff6ff,#f0f9ff);flex:1.35;}
+  .s-card.hl-card::before{background:linear-gradient(90deg,#7c3aed,#6d28d9);}
+
+  .s-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+  .s-num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;font-size:8px;font-weight:800;color:#fff;flex-shrink:0;}
+  .done-card .s-num{background:#22c55e;}
+  .active-card .s-num{background:#3b82f6;}
+  .pending-card .s-num{background:#94a3b8;}
+  .hl-card .s-num{background:#7c3aed;}
+  .s-badge{font-size:6.5px;font-weight:600;padding:2px 7px;border-radius:10px;text-transform:uppercase;letter-spacing:0.3px;}
+  .s-badge.b-done{background:#dcfce7;color:#16a34a;}
+  .s-badge.b-active{background:#dbeafe;color:#2563eb;}
+  .s-badge.b-pend{background:#f1f5f9;color:#94a3b8;}
+
+  .s-name{font-size:10px;font-weight:700;color:#1e293b;line-height:1.2;margin-bottom:3px;}
+  .s-weight{font-size:7px;color:#94a3b8;font-weight:600;margin-bottom:4px;}
+  .s-weight b{color:#64748b;font-weight:700;}
+  .hl-card .s-weight b{color:#7c3aed;font-weight:800;}
+
+  .s-bar{height:4px;background:#e2e8f0;border-radius:2px;margin-bottom:5px;overflow:hidden;}
+  .s-bar-fill{height:100%;border-radius:2px;}
+  .fill-done{background:linear-gradient(90deg,#22c55e,#16a34a);}
+  .fill-partial{background:linear-gradient(90deg,#3b82f6,#2563eb);}
+  .fill-zero{background:#e2e8f0;}
+
+  .s-obj{font-size:7.5px;color:#475569;line-height:1.35;margin-bottom:5px;}
+
+  .s-list{margin-bottom:3px;}
+  .s-list-t{font-size:6.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;}
+  .s-list ul{list-style:none;}
+  .s-list li{font-size:7px;color:#64748b;line-height:1.35;padding-left:10px;position:relative;}
+  .s-list li::before{content:'';position:absolute;left:0;top:4px;width:4px;height:4px;border-radius:50%;}
+  .done-card .s-list li::before{background:#22c55e;}
+  .active-card .s-list li::before{background:#3b82f6;}
+  .pending-card .s-list li::before{background:#cbd5e1;}
+  .hl-card .s-list li::before{background:#7c3aed;}
+
+  .s-value{font-size:7px;color:#475569;padding-top:3px;border-top:1px solid #e2e8f0;line-height:1.3;margin-top:auto;font-style:italic;}
+  .done-card .s-value{color:#16a34a;}
+  .active-card .s-value{color:#2563eb;}
+  .hl-card .s-value{color:#7c3aed;font-weight:600;}
+
+  .hl-tag{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(90deg,#ede9fe,#f5f3ff);color:#7c3aed;font-size:6px;font-weight:700;text-align:center;padding:3px 4px;letter-spacing:0.7px;text-transform:uppercase;border-top:1px solid #ddd6fe;}
+
+  /* === CONNECTOR === */
+  .connector{display:flex;align-items:center;justify-content:center;width:12px;flex-shrink:0;}
+  .connector svg{width:12px;height:12px;}
+
+  /* === GANTT === */
+  .gantt-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;flex-shrink:0;margin-bottom:8px;}
+  .gantt-hdr{display:flex;margin-bottom:4px;}
+  .gantt-lcol{width:115px;flex-shrink:0;}
+  .gantt-months{flex:1;display:flex;}
+  .gantt-mth{flex:1;text-align:center;font-size:7px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;border-left:1px solid #e2e8f0;padding:2px 0;}
+  .gantt-mth.cur{color:#2563eb;background:#eff6ff;font-weight:700;}
+  .gantt-row{display:flex;align-items:center;height:16px;}
+  .gantt-rl{width:115px;flex-shrink:0;font-size:7px;color:#64748b;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px;}
+  .gantt-rl.hl-row{color:#7c3aed;font-weight:700;}
+  .gantt-rb{flex:1;position:relative;height:100%;display:flex;}
+  .gantt-slot{flex:1;border-left:1px solid #f1f5f9;}
+  .g-bar{position:absolute;height:8px;border-radius:3px;top:50%;transform:translateY(-50%);z-index:2;}
+  .g-bar.g-done{background:linear-gradient(90deg,#22c55e,#16a34a);}
+  .g-bar.g-active{background:linear-gradient(90deg,#3b82f6,#2563eb);}
+  .g-bar.g-pend{background:#e2e8f0;border:1px dashed #cbd5e1;}
+  .g-bar.g-hl{background:linear-gradient(90deg,#7c3aed,#6d28d9);height:10px;}
+  .gantt-row.gantt-hl-row{height:20px;}
+
+  .gantt-legend{display:flex;gap:12px;margin-top:4px;justify-content:flex-end;}
+  .g-legend-i{display:flex;align-items:center;gap:4px;font-size:7px;color:#94a3b8;}
+  .g-legend-c{width:14px;height:6px;border-radius:2px;}
+  .g-legend-c.l-done{background:#22c55e;}
+  .g-legend-c.l-active{background:#3b82f6;}
+  .g-legend-c.l-hl{background:#7c3aed;}
+  .g-legend-c.l-pend{background:#e2e8f0;border:1px dashed #cbd5e1;}
+
+  /* === MILESTONES === */
+  .ms-row{display:flex;margin-top:2px;}
+  .ms-lbl{width:115px;flex-shrink:0;font-size:6.5px;color:#94a3b8;font-weight:600;}
+  .ms-track{flex:1;position:relative;height:12px;display:flex;}
+  .ms-dot{position:absolute;width:8px;height:8px;top:50%;transform:translateY(-50%) rotate(45deg);z-index:3;}
+  .ms-dot.ms-done{background:#22c55e;}
+  .ms-dot.ms-active{background:#3b82f6;animation:pulse 2s infinite;}
+  .ms-dot.ms-pend{background:#e2e8f0;border:1px solid #cbd5e1;}
+  .ms-text{position:absolute;top:-9px;font-size:5.5px;color:#94a3b8;white-space:nowrap;transform:translateX(-50%);}
+
+  /* === IMPACT === */
+  .impact-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;flex-shrink:0;}
+  .imp-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 6px;text-align:center;border-top:3px solid;}
+  .imp-card:nth-child(1){border-top-color:#3b82f6;}
+  .imp-card:nth-child(2){border-top-color:#22c55e;}
+  .imp-card:nth-child(3){border-top-color:#7c3aed;}
+  .imp-card:nth-child(4){border-top-color:#ec4899;}
+  .imp-card:nth-child(5){border-top-color:#f59e0b;}
+  .imp-card:nth-child(6){border-top-color:#14b8a6;}
+  .imp-icon{font-size:18px;margin-bottom:3px;display:block;}
+  .imp-t{font-size:8.5px;font-weight:700;color:#1e293b;margin-bottom:2px;text-transform:uppercase;letter-spacing:0.2px;}
+  .imp-d{font-size:7px;color:#64748b;line-height:1.3;}
+
+  /* === FOOTER === */
+  .footer{display:flex;justify-content:space-between;align-items:center;padding:6px 28px;border-top:1px solid #e2e8f0;flex-shrink:0;}
+  .footer span{font-size:7px;color:#94a3b8;}
+
+  /* Responsive */
+  @media(max-width:1600px){.slide{transform:scale(0.85);transform-origin:center top;}}
+  @media(max-width:1400px){.slide{transform:scale(0.7);transform-origin:center top;}}
+  @media(max-width:1100px){.slide{transform:scale(0.55);transform-origin:center top;}}
+  @media print{body{background:#fff;padding:0;}.slide{box-shadow:none;}}
+</style>
+</head>
+<body>
+
+<div class="slide">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-icon">IA</div>
+      <div class="header-text">
+        <h1>Transformación y Optimización de Procesos mediante <em>Inteligencia Artificial</em></h1>
+        <p>Iniciativa estratégica orientada a identificar, diseñar e implementar soluciones basadas en IA para mejorar la eficiencia operativa, automatizar actividades repetitivas y fortalecer la capacidad analítica de la Gerencia de Planeación y Gestión.</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="h-metric">
+        <div class="h-metric-val">43.3%</div>
+        <div class="h-metric-lbl">Avance Ponderado</div>
+      </div>
+      <div class="h-badge"><span class="h-badge-dot"></span>En Ejecución</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body-wrap">
+
+    <!-- ROW 1: ETAPAS 1-4 -->
+    <div class="sec-label">Viaje de Transformación — Etapas 1 a 4</div>
+    <div class="stages-row">
+
+      <div class="s-card done-card">
+        <div class="s-top"><span class="s-num">1</span><span class="s-badge b-done">✔ Finalizada</span></div>
+        <div class="s-name">Evaluación de Herramientas IA</div>
+        <div class="s-weight">Peso: <b>10%</b></div>
+        <div class="s-bar"><div class="s-bar-fill fill-done" style="width:100%"></div></div>
+        <div class="s-obj">Identificar y evaluar herramientas de IA aplicables a procesos institucionales.</div>
+        <div class="s-list"><div class="s-list-t">Actividades</div><ul>
+          <li>Benchmarking tecnológico</li><li>Comparación funcional</li><li>Pruebas de uso</li><li>Evaluación de capacidades</li>
+        </ul></div>
+        <div class="s-list"><div class="s-list-t">Entregables</div><ul>
+          <li>Matriz comparativa</li><li>Herramientas seleccionadas</li><li>Informe de evaluación</li>
+        </ul></div>
+        <div class="s-value">✓ Base tecnológica para el proyecto</div>
+      </div>
+
+      <div class="connector"><svg viewBox="0 0 12 12"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="s-card done-card">
+        <div class="s-top"><span class="s-num">2</span><span class="s-badge b-done">✔ Finalizada</span></div>
+        <div class="s-name">Definición Metodológica</div>
+        <div class="s-weight">Peso: <b>10%</b></div>
+        <div class="s-bar"><div class="s-bar-fill fill-done" style="width:100%"></div></div>
+        <div class="s-obj">Diseñar la metodología institucional para identificar y desarrollar casos de uso de IA.</div>
+        <div class="s-list"><div class="s-list-t">Actividades</div><ul>
+          <li>Diseño metodológico</li><li>Definición de criterios</li><li>Priorización inicial</li>
+        </ul></div>
+        <div class="s-list"><div class="s-list-t">Entregables</div><ul>
+          <li>Metodología oficial</li><li>Guías de trabajo</li><li>Estructura de levantamiento</li>
+        </ul></div>
+        <div class="s-value">✓ Marco estandarizado para futuras iniciativas</div>
+      </div>
+
+      <div class="connector"><svg viewBox="0 0 12 12"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="s-card active-card">
+        <div class="s-top"><span class="s-num">3</span><span class="s-badge b-active">85%</span></div>
+        <div class="s-name">Pilotos y Prototipado</div>
+        <div class="s-weight">Peso: <b>25%</b></div>
+        <div class="s-bar"><div class="s-bar-fill fill-partial" style="width:85%"></div></div>
+        <div class="s-obj">Analizar procesos y construir prototipos funcionales.</div>
+        <div class="s-list"><div class="s-list-t">Actividades</div><ul>
+          <li>Levantamiento de requerimientos</li><li>Identificación de E/S</li><li>Definición de indicadores</li><li>Benchmarking especializado</li><li>Diseño de prototipos</li>
+        </ul></div>
+        <div class="s-list"><div class="s-list-t">Entregables</div><ul>
+          <li>Casos de uso</li><li>Modelos conceptuales</li><li>Prototipos iniciales</li>
+        </ul></div>
+        <div class="s-value">✓ Validación temprana de oportunidades</div>
+      </div>
+
+      <div class="connector"><svg viewBox="0 0 12 12"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="s-card active-card">
+        <div class="s-top"><span class="s-num">4</span><span class="s-badge b-active">20%</span></div>
+        <div class="s-name">Priorización e Implementación</div>
+        <div class="s-weight">Peso: <b>10%</b></div>
+        <div class="s-bar"><div class="s-bar-fill fill-partial" style="width:20%"></div></div>
+        <div class="s-obj">Determinar qué iniciativas generan mayor valor institucional.</div>
+        <div class="s-list"><div class="s-list-t">Actividades</div><ul>
+          <li>Matriz impacto-esfuerzo</li><li>Evaluación de factibilidad</li><li>Priorización de iniciativas</li>
+        </ul></div>
+        <div class="s-list"><div class="s-list-t">Entregables</div><ul>
+          <li>Portafolio priorizado</li><li>Hoja de ruta de implementación</li>
+        </ul></div>
+        <div class="s-value">✓ Focalización de recursos</div>
+      </div>
+
+    </div>
+
+    <!-- ROW 2: ETAPAS 5-7 -->
+    <div class="sec-label">Etapas 5 a 7 — Fases de Implementación y Cierre</div>
+    <div class="stages-row row2">
+
+      <div class="s-card hl-card">
+        <div class="hl-tag">★ Fase de Mayor Impacto Estratégico — 35% del valor total</div>
+        <div class="s-top"><span class="s-num">5</span><span class="s-badge b-pend">Pendiente</span></div>
+        <div class="s-name">Implementación de Soluciones</div>
+        <div class="s-weight">Peso: <b>35%</b></div>
+        <div class="s-bar"><div class="s-bar-fill fill-zero" style="width:0%"></div></div>
+        <div class="s-obj">Desarrollar e implementar las soluciones de IA priorizadas.</div>
+        <div class="s-list"><div class="s-list-t">Actividades</div><ul>
+          <li>Automatización de procesos</li><li>Desarrollo de asistentes IA</li><li>Modelos predictivos</li><li>Integración tecnológica</li><li>Dashboards inteligentes</li>
+        </ul></div>
+        <div class="s-list"><div class="s-list-t">Entregables</div><ul>
+          <li>Soluciones implementadas</li><li>Procesos automatizados</li><li>Herramientas en producción</li>
+        </ul></div>
+        <div class="s-value">★ Generación real de beneficios institucionales</div>
+      </div>
+
+      <div class="connector"><svg viewBox="0 0 12 12"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="s-card pending-card">
+        <div class="s-top"><span class="s-num">6</span><span class="s-badge b-pend">Pendiente</span></div>
+        <div class="s-name">Adopción y Transferencia</div>
+        <div class="s-weight">Peso: <b>5%</b></div>
+        <div class="s-bar"><div class="s-bar-fill fill-zero" style="width:0%"></div></div>
+        <div class="s-obj">Garantizar el uso efectivo de las soluciones.</div>
+        <div class="s-list"><div class="s-list-t">Actividades</div><ul>
+          <li>Capacitación</li><li>Gestión del cambio</li><li>Transferencia de conocimiento</li>
+        </ul></div>
+        <div class="s-list"><div class="s-list-t">Entregables</div><ul>
+          <li>Usuarios formados</li><li>Manuales</li><li>Plan de adopción</li>
+        </ul></div>
+        <div class="s-value">Sostenibilidad de las soluciones</div>
+      </div>
+
+      <div class="connector"><svg viewBox="0 0 12 12"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="s-card pending-card">
+        <div class="s-top"><span class="s-num">7</span><span class="s-badge b-pend">Pendiente</span></div>
+        <div class="s-name">Seguimiento y Cierre</div>
+        <div class="s-weight">Peso: <b>5%</b></div>
+        <div class="s-bar"><div class="s-bar-fill fill-zero" style="width:0%"></div></div>
+        <div class="s-obj">Medir resultados e impactos obtenidos.</div>
+        <div class="s-list"><div class="s-list-t">Actividades</div><ul>
+          <li>Seguimiento</li><li>Medición de indicadores</li><li>Evaluación de beneficios</li>
+        </ul></div>
+        <div class="s-list"><div class="s-list-t">Entregables</div><ul>
+          <li>Informe final</li><li>Indicadores de impacto</li><li>Lecciones aprendidas</li>
+        </ul></div>
+        <div class="s-value">Retroalimentación y mejora continua</div>
+      </div>
+
+    </div>
+
+    <!-- GANTT -->
+    <div class="gantt-box">
+      <div class="sec-label" style="margin-bottom:4px;">Gantt Ejecutivo</div>
+      <div class="gantt-hdr">
+        <div class="gantt-lcol"></div>
+        <div class="gantt-months">
+          <div class="gantt-mth">Feb</div><div class="gantt-mth">Mar</div><div class="gantt-mth cur">Abr</div><div class="gantt-mth">May</div><div class="gantt-mth">Jun</div><div class="gantt-mth">Jul</div><div class="gantt-mth">Ago</div><div class="gantt-mth">Sep</div><div class="gantt-mth">Oct</div><div class="gantt-mth">Nov</div><div class="gantt-mth">Dic</div>
+        </div>
+      </div>
+      <div class="gantt-row"><div class="gantt-rl">1. Evaluación IA</div><div class="gantt-rb"><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="g-bar g-done" style="left:0%;width:18%"></div></div></div>
+      <div class="gantt-row"><div class="gantt-rl">2. Definición Meta.</div><div class="gantt-rb"><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="g-bar g-done" style="left:9%;width:27%"></div></div></div>
+      <div class="gantt-row"><div class="gantt-rl">3. Pilotos</div><div class="gantt-rb"><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="g-bar g-active" style="left:18%;width:45%"></div></div></div>
+      <div class="gantt-row"><div class="gantt-rl">4. Priorización</div><div class="gantt-rb"><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="g-bar g-active" style="left:36%;width:27%"></div></div></div>
+      <div class="gantt-row gantt-hl-row"><div class="gantt-rl hl-row">5. Implementación ★</div><div class="gantt-rb"><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="g-bar g-hl" style="left:45%;width:45%"></div></div></div>
+      <div class="gantt-row"><div class="gantt-rl">6. Adopción</div><div class="gantt-rb"><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="g-bar g-pend" style="left:73%;width:27%"></div></div></div>
+      <div class="gantt-row"><div class="gantt-rl">7. Cierre</div><div class="gantt-rb"><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="g-bar g-pend" style="left:82%;width:18%"></div></div></div>
+      <div class="ms-row">
+        <div class="ms-lbl">HITOS</div>
+        <div class="ms-track">
+          <div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div><div class="gantt-slot"></div>
+          <div class="ms-dot ms-done" style="left:18%"><span class="ms-text">Eval. ✓</span></div>
+          <div class="ms-dot ms-done" style="left:36%"><span class="ms-text">Método. ✓</span></div>
+          <div class="ms-dot ms-active" style="left:54%"><span class="ms-text">Pilotos</span></div>
+          <div class="ms-dot ms-pend" style="left:73%"><span class="ms-text">Implement.</span></div>
+          <div class="ms-dot ms-pend" style="left:91%"><span class="ms-text">Cierre</span></div>
+        </div>
+      </div>
+      <div class="gantt-legend">
+        <div class="g-legend-i"><div class="g-legend-c l-done"></div>Completado</div>
+        <div class="g-legend-i"><div class="g-legend-c l-active"></div>En ejecución</div>
+        <div class="g-legend-i"><div class="g-legend-c l-hl"></div>Fase principal</div>
+        <div class="g-legend-i"><div class="g-legend-c l-pend"></div>Pendiente</div>
+      </div>
+    </div>
+
+    <!-- IMPACT -->
+    <div class="sec-label">Resultados e Impacto Esperado</div>
+    <div class="impact-row">
+      <div class="imp-card"><span class="imp-icon">⚙️</span><div class="imp-t">Automatización</div><div class="imp-d">Reducción de actividades manuales y repetitivas mediante flujos inteligentes.</div></div>
+      <div class="imp-card"><span class="imp-icon">⚡</span><div class="imp-t">Productividad</div><div class="imp-d">Disminución de tiempos operativos y optimización de recursos humanos.</div></div>
+      <div class="imp-card"><span class="imp-icon">📊</span><div class="imp-t">Analítica Avanzada</div><div class="imp-d">Mayor capacidad de análisis con datos integrados y dashboards inteligentes.</div></div>
+      <div class="imp-card"><span class="imp-icon">🤖</span><div class="imp-t">IA Generativa</div><div class="imp-d">Asistentes inteligentes y automatización cognitiva de procesos complejos.</div></div>
+      <div class="imp-card"><span class="imp-icon">🎯</span><div class="imp-t">Toma de Decisiones</div><div class="imp-d">Información más rápida, precisa y accionable para la dirección estratégica.</div></div>
+      <div class="imp-card"><span class="imp-icon">🔄</span><div class="imp-t">Transformación Digital</div><div class="imp-d">Modernización de la gestión institucional con tecnología de vanguardia.</div></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Gerencia de Planeación y Gestión — Transformación y Optimización de Procesos mediante IA</span>
+    <span>Infografía Ejecutiva · Junio 2026</span>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografía Ejecutiva – Transformación y Optimización de Procesos mediante IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #1F2937;
+    --border: rgba(255,255,255,0.06);
+    --accent: #3B82F6;
+    --accent-glow: rgba(59,130,246,0.25);
+    --green: #10B981;
+    --green-bg: rgba(16,185,129,0.12);
+    --amber: #F59E0B;
+    --amber-bg: rgba(245,158,11,0.12);
+    --red: #EF4444;
+    --text: #F9FAFB;
+    --text-2: #9CA3AF;
+    --text-3: #6B7280;
+    --completed: #10B981;
+    --in-progress: #3B82F6;
+    --pending: #4B5563;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .slide {
+    width: 1456px;
+    height: 816px;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 0 80px rgba(59,130,246,0.08);
+  }
+
+  /* Subtle grid background */
+  .slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(59,130,246,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 85%, rgba(16,185,129,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .slide > * { position: relative; z-index: 1; }
+
+  /* ─── HEADER ─── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 36px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .header-logo {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.5px;
+  }
+
+  .header-text h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.2px;
+  }
+
+  .header-text span {
+    font-size: 10.5px;
+    color: var(--text-3);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header-stat {
+    text-align: center;
+  }
+
+  .header-stat-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .header-stat-label {
+    font-size: 8.5px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .header-divider {
+    width: 1px;
+    height: 30px;
+    background: var(--border);
+  }
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    background: var(--green-bg);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 20px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .status-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    grid-template-rows: auto 1fr auto;
+    height: calc(100% - 63px);
+    gap: 0;
+  }
+
+  /* ─── NIVEL 1: VISION GENERAL ─── */
+  .nivel1 {
+    grid-column: 1 / -1;
+    padding: 16px 36px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nivel1-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .nivel1-text {
+    flex: 1;
+  }
+
+  .nivel1-eyebrow {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 5px;
+  }
+
+  .nivel1-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    line-height: 1.25;
+    margin-bottom: 5px;
+  }
+
+  .nivel1-desc {
+    font-size: 10px;
+    color: var(--text-2);
+    line-height: 1.5;
+    max-width: 680px;
+  }
+
+  /* Progress Ring */
+  .progress-ring-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+  }
+
+  .progress-ring {
+    transform: rotate(-90deg);
+  }
+
+  .progress-ring-bg {
+    fill: none;
+    stroke: rgba(255,255,255,0.06);
+    stroke-width: 5;
+  }
+
+  .progress-ring-fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 213.63;
+    stroke-dashoffset: 121.16;
+    transition: stroke-dashoffset 1.5s ease;
+    filter: drop-shadow(0 0 6px rgba(59,130,246,0.4));
+  }
+
+  .progress-ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .progress-ring-value {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .progress-ring-sub {
+    font-size: 7px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  .nivel1-metrics {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .metric-card {
+    text-align: center;
+    min-width: 56px;
+  }
+
+  .metric-card-value {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .metric-card-label {
+    font-size: 8px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  /* ─── NIVEL 2: VIAJE DE TRANSFORMACIÓN ─── */
+  .nivel2 {
+    grid-column: 1;
+    padding: 14px 36px 10px;
+    overflow: hidden;
+  }
+
+  .nivel2-label {
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nivel2-label::before {
+    content: '';
+    width: 12px; height: 2px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    height: 100%;
+  }
+
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 0 4px;
+  }
+
+  .stage:first-child { padding-left: 0; }
+  .stage:last-child { padding-right: 0; }
+
+  .stage-connector {
+    position: absolute;
+    top: 0;
+    right: -1px;
+    width: 2px;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .stage-connector::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 2px solid;
+    background: var(--bg);
+  }
+
+  .stage.completed .stage-connector::after { border-color: var(--completed); background: var(--completed); }
+  .stage.in-progress .stage-connector::after { border-color: var(--in-progress); background: var(--in-progress); }
+  .stage.pending .stage-connector::after { border-color: var(--pending); }
+
+  .stage-connector-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 0;
+  }
+
+  .stage.completed .stage-connector-line { background: var(--completed); }
+  .stage.in-progress .stage-connector-line { background: linear-gradient(90deg, var(--completed), var(--in-progress)); }
+  .stage.pending .stage-connector-line { background: var(--pending); opacity: 0.4; }
+
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    min-height: 18px;
+  }
+
+  .stage-num {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .stage.completed .stage-num { background: var(--completed); }
+  .stage.in-progress .stage-num { background: var(--in-progress); }
+  .stage.pending .stage-num { background: var(--pending); }
+
+  .stage-status {
+    font-size: 7.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .stage.completed .stage-status { color: var(--completed); background: var(--green-bg); }
+  .stage.in-progress .stage-status { color: var(--in-progress); background: rgba(59,130,246,0.12); }
+  .stage.pending .stage-status { color: var(--text-3); background: rgba(75,85,99,0.3); }
+
+  .stage-title {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+
+  .stage-big .stage-title {
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .stage-obj {
+    font-size: 8px;
+    color: var(--text-2);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .stage-activities {
+    list-style: none;
+    margin-bottom: 4px;
+  }
+
+  .stage-activities li {
+    font-size: 7.5px;
+    color: var(--text-3);
+    padding: 1px 0;
+    padding-left: 8px;
+    position: relative;
+    line-height: 1.35;
+  }
+
+  .stage-activities li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--text-3);
+  }
+
+  .stage.completed .stage-activities li::before { background: var(--completed); }
+  .stage.in-progress .stage-activities li::before { background: var(--in-progress); }
+
+  .stage-deliverables {
+    margin-top: auto;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stage-deliverables-label {
+    font-size: 7px;
+    font-weight: 700;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  .stage-deliverables-list {
+    font-size: 7.5px;
+    color: var(--text-2);
+    line-height: 1.4;
+  }
+
+  .stage-weight {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    font-size: 7px;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  .stage.completed .stage-weight { color: var(--completed); background: var(--green-bg); }
+  .stage.in-progress .stage-weight { color: var(--in-progress); background: rgba(59,130,246,0.12); }
+  .stage.pending .stage-weight { color: var(--text-3); background: rgba(75,85,99,0.2); }
+
+  .stage-big {
+    flex: 1.8;
+  }
+
+  .stage-big .stage-card {
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.06));
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: 6px;
+    padding: 8px 10px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage-big .impact-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 6px;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 3px;
+    font-size: 7px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-top: 4px;
+    width: fit-content;
+  }
+
+  /* ─── NIVEL 3: GANTT ─── */
+  .nivel3 {
+    grid-column: 1;
+    border-top: 1px solid var(--border);
+    padding: 10px 36px 10px;
+  }
+
+  .nivel3-label {
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nivel3-label::before {
+    content: '';
+    width: 12px; height: 2px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+
+  .gantt {
+    width: 100%;
+  }
+
+  .gantt-header {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0;
+    margin-bottom: 3px;
+  }
+
+  .gantt-month {
+    text-align: center;
+    font-size: 7.5px;
+    font-weight: 700;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 2px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .gantt-row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0;
+    height: 14px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  .gantt-row-bg {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0;
+  }
+
+  .gantt-cell {
+    border-right: 1px solid rgba(255,255,255,0.02);
+  }
+
+  .gantt-bar {
+    position: absolute;
+    top: 2px;
+    height: 10px;
+    border-radius: 3px;
+    z-index: 1;
+    transition: opacity 0.2s;
+  }
+
+  .gantt-bar.completed {
+    background: linear-gradient(90deg, #10B981, #059669);
+    box-shadow: 0 0 8px rgba(16,185,129,0.3);
+  }
+
+  .gantt-bar.in-progress {
+    background: linear-gradient(90deg, #3B82F6, #6366F1);
+    box-shadow: 0 0 8px rgba(59,130,246,0.3);
+  }
+
+  .gantt-bar.pending {
+    background: rgba(75,85,99,0.3);
+    border: 1px dashed rgba(255,255,255,0.08);
+  }
+
+  .gantt-bar.highlight {
+    background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+    box-shadow: 0 0 12px rgba(59,130,246,0.4);
+  }
+
+  .gantt-label {
+    position: absolute;
+    left: -2px;
+    top: 50%;
+    transform: translate(-100%, -50%);
+    font-size: 6.5px;
+    font-weight: 600;
+    color: var(--text-3);
+    white-space: nowrap;
+    padding-right: 4px;
+    z-index: 2;
+  }
+
+  .gantt-legend {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+    justify-content: flex-end;
+  }
+
+  .gantt-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 7px;
+    color: var(--text-3);
+    font-weight: 600;
+  }
+
+  .gantt-legend-dot {
+    width: 8px; height: 4px;
+    border-radius: 2px;
+  }
+
+  /* ─── NIVEL 4: RESULTADOS ─── */
+  .nivel4 {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    padding: 10px 36px 14px;
+  }
+
+  .nivel4-label {
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nivel4-label::before {
+    content: '';
+    width: 12px; height: 2px;
+    background: var(--green);
+    border-radius: 1px;
+  }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+
+  .impact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .impact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .impact-card:nth-child(1)::before { background: #3B82F6; }
+  .impact-card:nth-child(2)::before { background: #10B981; }
+  .impact-card:nth-child(3)::before { background: #F59E0B; }
+  .impact-card:nth-child(4)::before { background: #8B5CF6; }
+  .impact-card:nth-child(5)::before { background: #EC4899; }
+  .impact-card:nth-child(6)::before { background: #06B6D4; }
+
+  .impact-icon {
+    width: 24px; height: 24px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .impact-card:nth-child(1) .impact-icon { background: rgba(59,130,246,0.12); color: #3B82F6; }
+  .impact-card:nth-child(2) .impact-icon { background: rgba(16,185,129,0.12); color: #10B981; }
+  .impact-card:nth-child(3) .impact-icon { background: rgba(245,158,11,0.12); color: #F59E0B; }
+  .impact-card:nth-child(4) .impact-icon { background: rgba(139,92,246,0.12); color: #8B5CF6; }
+  .impact-card:nth-child(5) .impact-icon { background: rgba(236,72,153,0.12); color: #EC4899; }
+  .impact-card:nth-child(6) .impact-icon { background: rgba(6,182,212,0.12); color: #06B6D4; }
+
+  .impact-title {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .impact-desc {
+    font-size: 7.5px;
+    color: var(--text-3);
+    line-height: 1.4;
+  }
+
+  /* ─── SIDEBAR (Central Indicator) ─── */
+  .sidebar {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    border-left: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sidebar-section-label {
+    font-size: 7px;
+    font-weight: 700;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-progress {
+    text-align: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-progress-ring {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 8px;
+  }
+
+  .sidebar-progress-ring svg {
+    transform: rotate(-90deg);
+  }
+
+  .sidebar-progress-ring .ring-bg {
+    fill: none;
+    stroke: rgba(255,255,255,0.05);
+    stroke-width: 6;
+  }
+
+  .sidebar-progress-ring .ring-fill {
+    fill: none;
+    stroke: url(#sidebar-gradient);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 238.76;
+    stroke-dashoffset: 135.41;
+  }
+
+  .sidebar-progress-value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-progress-number {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .sidebar-progress-unit {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .sidebar-progress-desc {
+    font-size: 8px;
+    color: var(--text-3);
+    line-height: 1.5;
+    margin-top: 6px;
+    padding: 0 4px;
+  }
+
+  .sidebar-stages {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .sidebar-stage {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .sidebar-stage-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .sidebar-stage-dot.completed { background: var(--completed); }
+  .sidebar-stage-dot.in-progress { background: var(--in-progress); }
+  .sidebar-stage-dot.pending { background: var(--pending); }
+
+  .sidebar-stage-name {
+    font-size: 7.5px;
+    color: var(--text-2);
+    flex: 1;
+    line-height: 1.3;
+  }
+
+  .sidebar-stage-pct {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .sidebar-stage.completed .sidebar-stage-pct { color: var(--completed); }
+  .sidebar-stage.in-progress .sidebar-stage-pct { color: var(--in-progress); }
+
+  /* ─── FOOTER ─── */
+  .slide-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 36px;
+    background: rgba(11,17,32,0.9);
+    border-top: 1px solid var(--border);
+    z-index: 10;
+  }
+
+  .slide-footer span {
+    font-size: 7px;
+    color: var(--text-3);
+    letter-spacing: 0.3px;
+  }
+
+  /* Print */
+  @media print {
+    body { padding: 0; background: white; }
+    .slide { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="slide">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-logo">IA</div>
+      <div class="header-text">
+        <h1>Transformación y Optimización de Procesos mediante Inteligencia Artificial</h1>
+        <span>Gerencia de Planeación y Gestión Institucional · 2026</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-stat">
+        <div class="header-stat-value">7</div>
+        <div class="header-stat-label">Etapas</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-stat">
+        <div class="header-stat-value">2026</div>
+        <div class="header-stat-label">Año</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="status-badge">
+        <span class="dot"></span>
+        En Ejecución
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN GRID ═══ -->
+  <div class="main">
+
+    <!-- ─── NIVEL 1: VISION GENERAL ─── -->
+    <div class="nivel1">
+      <div class="nivel1-inner">
+        <div class="nivel1-text">
+          <div class="nivel1-eyebrow">Nivel 1 · Visión General del Proyecto</div>
+          <div class="nivel1-title">Iniciativa estratégica orientada a identificar, diseñar e implementar soluciones basadas en Inteligencia Artificial</div>
+          <div class="nivel1-desc">Mejorar la eficiencia operativa, automatizar actividades repetitivas y fortalecer la capacidad analítica de la Gerencia de Planeación y Gestión.</div>
+        </div>
+        <div class="nivel1-metrics">
+          <div class="metric-card">
+            <div class="metric-card-value">7</div>
+            <div class="metric-card-label">Etapas</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">2026</div>
+            <div class="metric-card-label">Horizonte</div>
+          </div>
+        </div>
+        <div class="progress-ring-container">
+          <svg class="progress-ring" width="80" height="80" viewBox="0 0 80 80">
+            <circle class="progress-ring-bg" cx="40" cy="40" r="34" />
+            <circle class="progress-ring-fill" cx="40" cy="40" r="34" />
+          </svg>
+          <div class="progress-ring-label">
+            <div class="progress-ring-value">43.3%</div>
+            <div class="progress-ring-sub">Avance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── NIVEL 2: VIAJE DE TRANSFORMACIÓN ─── -->
+    <div class="nivel2">
+      <div class="nivel2-label">Nivel 2 · Viaje de Transformación</div>
+      <div class="timeline">
+
+        <!-- ETAPA 1 -->
+        <div class="stage completed">
+          <div class="stage-header">
+            <div class="stage-num">1</div>
+            <div class="stage-status">✔ Finalizada</div>
+          </div>
+          <div class="stage-title">Evaluación de Herramientas IA</div>
+          <div class="stage-obj">Identificar y evaluar herramientas de IA aplicables a procesos institucionales.</div>
+          <ul class="stage-activities">
+            <li>Benchmarking tecnológico</li>
+            <li>Comparación funcional</li>
+            <li>Pruebas de uso</li>
+            <li>Evaluación de capacidades</li>
+          </ul>
+          <div class="stage-deliverables">
+            <div class="stage-deliverables-label">Entregables</div>
+            <div class="stage-deliverables-list">Matriz comparativa · Herramientas seleccionadas · Informe de evaluación</div>
+          </div>
+          <div class="stage-weight">10%</div>
+          <div class="stage-connector"><div class="stage-connector-line"></div></div>
+        </div>
+
+        <!-- ETAPA 2 -->
+        <div class="stage completed">
+          <div class="stage-header">
+            <div class="stage-num">2</div>
+            <div class="stage-status">✔ Finalizada</div>
+          </div>
+          <div class="stage-title">Definición Metodológica</div>
+          <div class="stage-obj">Diseñar la metodología institucional para casos de uso de IA.</div>
+          <ul class="stage-activities">
+            <li>Diseño metodológico</li>
+            <li>Definición de criterios</li>
+            <li>Priorización inicial</li>
+          </ul>
+          <div class="stage-deliverables">
+            <div class="stage-deliverables-label">Entregables</div>
+            <div class="stage-deliverables-list">Metodología oficial · Guías de trabajo · Estructura de levantamiento</div>
+          </div>
+          <div class="stage-weight">10%</div>
+          <div class="stage-connector"><div class="stage-connector-line"></div></div>
+        </div>
+
+        <!-- ETAPA 3 -->
+        <div class="stage in-progress">
+          <div class="stage-header">
+            <div class="stage-num">3</div>
+            <div class="stage-status">85%</div>
+          </div>
+          <div class="stage-title">Pilotos y Prototipado</div>
+          <div class="stage-obj">Analizar procesos y construir prototipos funcionales.</div>
+          <ul class="stage-activities">
+            <li>Levantamiento de requerimientos</li>
+            <li>Identificación de E/S</li>
+            <li>Definición de indicadores</li>
+            <li>Benchmarking especializado</li>
+            <li>Diseño de prototipos</li>
+          </ul>
+          <div class="stage-deliverables">
+            <div class="stage-deliverables-label">Entregables</div>
+            <div class="stage-deliverables-list">Casos de uso · Modelos conceptuales · Prototipos iniciales</div>
+          </div>
+          <div class="stage-weight">25%</div>
+          <div class="stage-connector"><div class="stage-connector-line"></div></div>
+        </div>
+
+        <!-- ETAPA 4 -->
+        <div class="stage in-progress">
+          <div class="stage-header">
+            <div class="stage-num">4</div>
+            <div class="stage-status">20%</div>
+          </div>
+          <div class="stage-title">Priorización e Implementación</div>
+          <div class="stage-obj">Determinar qué iniciativas generan mayor valor institucional.</div>
+          <ul class="stage-activities">
+            <li>Matriz impacto-esfuerzo</li>
+            <li>Evaluación de factibilidad</li>
+            <li>Priorización de iniciativas</li>
+          </ul>
+          <div class="stage-deliverables">
+            <div class="stage-deliverables-label">Entregables</div>
+            <div class="stage-deliverables-list">Portafolio priorizado · Hoja de ruta de implementación</div>
+          </div>
+          <div class="stage-weight">10%</div>
+          <div class="stage-connector"><div class="stage-connector-line"></div></div>
+        </div>
+
+        <!-- ETAPA 5 - BIG -->
+        <div class="stage stage-big pending">
+          <div class="stage-card">
+            <div class="stage-header">
+              <div class="stage-num">5</div>
+              <div class="stage-status">Pendiente</div>
+              <div class="stage-weight">35%</div>
+            </div>
+            <div class="stage-title">Implementación de Soluciones</div>
+            <div class="stage-obj">Desarrollar e implementar las soluciones de IA priorizadas.</div>
+            <ul class="stage-activities">
+              <li>Automatización de procesos</li>
+              <li>Desarrollo de asistentes IA</li>
+              <li>Modelos predictivos</li>
+              <li>Integración tecnológica</li>
+              <li>Dashboards inteligentes</li>
+            </ul>
+            <div class="impact-badge">
+              <svg width="8" height="8" viewBox="0 0 8 8"><path d="M4 0L5.2 2.8L8 3.2L6 5.4L6.4 8L4 6.8L1.6 8L2 5.4L0 3.2L2.8 2.8Z" fill="currentColor"/></svg>
+              Fase de Mayor Impacto Estratégico · 35% del valor total
+            </div>
+            <div class="stage-deliverables" style="margin-top:4px;">
+              <div class="stage-deliverables-label">Entregables</div>
+              <div class="stage-deliverables-list">Soluciones implementadas · Procesos automatizados · Herramientas en producción</div>
+            </div>
+          </div>
+          <div class="stage-connector"><div class="stage-connector-line"></div></div>
+        </div>
+
+        <!-- ETAPA 6 -->
+        <div class="stage pending">
+          <div class="stage-header">
+            <div class="stage-num">6</div>
+            <div class="stage-status">Pendiente</div>
+          </div>
+          <div class="stage-title">Adopción y Transferencia</div>
+          <div class="stage-obj">Garantizar el uso efectivo de las soluciones.</div>
+          <ul class="stage-activities">
+            <li>Capacitación</li>
+            <li>Gestión del cambio</li>
+            <li>Transferencia de conocimiento</li>
+          </ul>
+          <div class="stage-deliverables">
+            <div class="stage-deliverables-label">Entregables</div>
+            <div class="stage-deliverables-list">Usuarios formados · Manuales · Plan de adopción</div>
+          </div>
+          <div class="stage-weight">5%</div>
+          <div class="stage-connector"><div class="stage-connector-line"></div></div>
+        </div>
+
+        <!-- ETAPA 7 -->
+        <div class="stage pending">
+          <div class="stage-header">
+            <div class="stage-num">7</div>
+            <div class="stage-status">Pendiente</div>
+          </div>
+          <div class="stage-title">Seguimiento y Cierre</div>
+          <div class="stage-obj">Medir resultados e impactos obtenidos.</div>
+          <ul class="stage-activities">
+            <li>Seguimiento</li>
+            <li>Medición de indicadores</li>
+            <li>Evaluación de beneficios</li>
+          </ul>
+          <div class="stage-deliverables">
+            <div class="stage-deliverables-label">Entregables</div>
+            <div class="stage-deliverables-list">Informe final · Indicadores de impacto · Lecciones aprendidas</div>
+          </div>
+          <div class="stage-weight">5%</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ─── NIVEL 3: GANTT EJECUTIVO ─── -->
+    <div class="nivel3">
+      <div class="nivel3-label">Nivel 3 · Gantt Ejecutivo 2026</div>
+      <div class="gantt">
+        <div class="gantt-header">
+          <div class="gantt-month">Feb</div>
+          <div class="gantt-month">Mar</div>
+          <div class="gantt-month">Abr</div>
+          <div class="gantt-month">May</div>
+          <div class="gantt-month">Jun</div>
+          <div class="gantt-month">Jul</div>
+          <div class="gantt-month">Ago</div>
+          <div class="gantt-month">Sep</div>
+          <div class="gantt-month">Oct</div>
+          <div class="gantt-month">Nov</div>
+          <div class="gantt-month">Dic</div>
+          <div class="gantt-month"></div>
+        </div>
+
+        <!-- Etapa 1: Feb-Mar (completed) -->
+        <div class="gantt-row">
+          <div class="gantt-bar completed" style="left:0%; width:16.6%;"></div>
+        </div>
+
+        <!-- Etapa 2: Mar-Abr (completed) -->
+        <div class="gantt-row">
+          <div class="gantt-bar completed" style="left:8.3%; width:16.6%;"></div>
+        </div>
+
+        <!-- Etapa 3: Abr-Ago (in progress, 85%) -->
+        <div class="gantt-row">
+          <div class="gantt-bar in-progress" style="left:16.6%; width:41.6%;"></div>
+        </div>
+
+        <!-- Etapa 4: Jun-Ago (in progress, 20%) -->
+        <div class="gantt-row">
+          <div class="gantt-bar in-progress" style="left:33.3%; width:25%; opacity:0.7;"></div>
+        </div>
+
+        <!-- Etapa 5: Jul-Nov (pending, HIGHLIGHT) -->
+        <div class="gantt-row">
+          <div class="gantt-bar highlight" style="left:41.6%; width:41.6%;"></div>
+        </div>
+
+        <!-- Etapa 6: Nov-Dic (pending) -->
+        <div class="gantt-row">
+          <div class="gantt-bar pending" style="left:75%; width:16.6%;"></div>
+        </div>
+
+        <!-- Etapa 7: Dic (pending) -->
+        <div class="gantt-row">
+          <div class="gantt-bar pending" style="left:83.3%; width:16.6%;"></div>
+        </div>
+
+        <div class="gantt-legend">
+          <div class="gantt-legend-item">
+            <div class="gantt-legend-dot" style="background:var(--completed);"></div>
+            Completado
+          </div>
+          <div class="gantt-legend-item">
+            <div class="gantt-legend-dot" style="background:var(--in-progress);"></div>
+            En ejecución
+          </div>
+          <div class="gantt-legend-item">
+            <div class="gantt-legend-dot" style="background:rgba(75,85,99,0.5); border:1px dashed rgba(255,255,255,0.15);"></div>
+            Pendiente
+          </div>
+          <div class="gantt-legend-item">
+            <div class="gantt-legend-dot" style="background:linear-gradient(90deg,#3B82F6,#8B5CF6);"></div>
+            Mayor impacto
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SIDEBAR: INDICADOR CENTRAL ─── -->
+    <div class="sidebar">
+      <div class="sidebar-progress">
+        <div class="sidebar-section-label">Indicador Central</div>
+        <div class="sidebar-progress-ring">
+          <svg width="90" height="90" viewBox="0 0 90 90">
+            <defs>
+              <linearGradient id="sidebar-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3B82F6"/>
+                <stop offset="100%" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="45" cy="45" r="38" />
+            <circle class="ring-fill" cx="45" cy="45" r="38" />
+          </svg>
+          <div class="sidebar-progress-value">
+            <div class="sidebar-progress-number">43.3<span class="sidebar-progress-unit">%</span></div>
+          </div>
+        </div>
+        <div class="sidebar-progress-desc">Avance ponderado del proyecto. Las fases de implementación concentran el 35% del valor institucional.</div>
+      </div>
+
+      <div class="sidebar-stages">
+        <div class="sidebar-section-label">Etapas</div>
+        <div class="sidebar-stage completed">
+          <div class="sidebar-stage-dot completed"></div>
+          <div class="sidebar-stage-name">E1 · Evaluación IA</div>
+          <div class="sidebar-stage-pct">100%</div>
+        </div>
+        <div class="sidebar-stage completed">
+          <div class="sidebar-stage-dot completed"></div>
+          <div class="sidebar-stage-name">E2 · Def. Metodológica</div>
+          <div class="sidebar-stage-pct">100%</div>
+        </div>
+        <div class="sidebar-stage in-progress">
+          <div class="sidebar-stage-dot in-progress"></div>
+          <div class="sidebar-stage-name">E3 · Pilotos</div>
+          <div class="sidebar-stage-pct">85%</div>
+        </div>
+        <div class="sidebar-stage in-progress">
+          <div class="sidebar-stage-dot in-progress"></div>
+          <div class="sidebar-stage-name">E4 · Priorización</div>
+          <div class="sidebar-stage-pct">20%</div>
+        </div>
+        <div class="sidebar-stage pending">
+          <div class="sidebar-stage-dot pending"></div>
+          <div class="sidebar-stage-name">E5 · Implementación</div>
+          <div class="sidebar-stage-pct">0%</div>
+        </div>
+        <div class="sidebar-stage pending">
+          <div class="sidebar-stage-dot pending"></div>
+          <div class="sidebar-stage-name">E6 · Adopción</div>
+          <div class="sidebar-stage-pct">0%</div>
+        </div>
+        <div class="sidebar-stage pending">
+          <div class="sidebar-stage-dot pending"></div>
+          <div class="sidebar-stage-name">E7 · Seguimiento</div>
+          <div class="sidebar-stage-pct">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── NIVEL 4: RESULTADOS E IMPACTO ─── -->
+    <div class="nivel4">
+      <div class="nivel4-label">Nivel 4 · Resultados e Impacto Esperado</div>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <div class="impact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg></div>
+          <div class="impact-title">Automatización</div>
+          <div class="impact-desc">Reducción de actividades manuales mediante flujos automatizados.</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="impact-title">Productividad</div>
+          <div class="impact-desc">Disminución de tiempos operativos en procesos clave.</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div class="impact-title">Analítica Avanzada</div>
+          <div class="impact-desc">Mayor capacidad de análisis con datos integrados.</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+          <div class="impact-title">IA Generativa</div>
+          <div class="impact-desc">Asistentes inteligentes y automatización cognitiva.</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+          <div class="impact-title">Toma de Decisiones</div>
+          <div class="impact-desc">Información más rápida y precisa para directivos.</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
+          <div class="impact-title">Transformación Digital</div>
+          <div class="impact-desc">Modernización de la gestión institucional.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="slide-footer">
+    <span>Politécnico Grancolombiano · Gerencia de Planeación y Gestión Institucional</span>
+    <span>Infografía Ejecutiva · Transformación y Optimización de Procesos mediante IA · 2026</span>
+  </div>
+
+</div>
+
+</body>
+</html>

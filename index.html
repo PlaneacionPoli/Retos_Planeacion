@@ -1,0 +1,3439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retos PDI 2026-2030</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<style>
+:root {
+  --c1: #FF0073;
+  --c2: #98CA00;
+  --c3: #FFB500;
+  --c4: #00B4E3;
+  --bg: #F4F6FA;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.10);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 16px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #FF0073, #00B4E3);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-export {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  background: var(--text-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.2px;
+}
+
+.btn-export:hover { background: #1E293B; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-export:active { transform: translateY(0); }
+.btn-export i { font-size: 12px; }
+
+.btn-excel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  background: #1F7A3D;
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.2px;
+}
+
+.btn-excel:hover { background: #155D2E; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-excel:active { transform: translateY(0); }
+.btn-excel i { font-size: 12px; }
+
+.btn-export-xlsx {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  background: #C40059;
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.2px;
+}
+
+.btn-export-xlsx:hover { background: #9A0046; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-export-xlsx:active { transform: translateY(0); }
+.btn-export-xlsx i { font-size: 12px; }
+
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 32px 32px 0;
+}
+
+.hero-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.pill-blue { background: #EFF8FF; color: #0284C7; }
+.pill-year { background: #F8FAFC; color: var(--text-secondary); border: 1px solid var(--border); }
+
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: #FF0073;
+}
+
+.hero-context {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+}
+
+.view-tabs {
+  max-width: 1600px;
+  margin: 16px auto 0;
+  padding: 0 32px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.view-tab {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.view-tab:hover {
+  background: #F8FAFC;
+}
+
+.view-tab.active {
+  background: var(--text-primary);
+  color: white;
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.context-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.context-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.context-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  min-height: 18px;
+}
+
+.context-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border);
+}
+
+.filters-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 32px;
+  position: sticky;
+  top: 64px;
+  z-index: 99;
+}
+
+.filters-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px 6px 10px;
+  transition: border-color 0.2s;
+}
+
+.filter-group:focus-within { border-color: #94A3B8; }
+
+.filter-group i {
+  color: var(--text-muted);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.filter-group select {
+  border: none;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+  min-width: 180px;
+  max-width: 260px;
+}
+
+.filter-unidad-linea select {
+  max-width: min(520px, 92vw);
+}
+
+.stats-summary {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #F1F5F9;
+  color: var(--text-secondary);
+}
+
+.stat-chip span { font-weight: 700; color: var(--text-primary); }
+
+.btn-reset {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-reset:hover { border-color: #94A3B8; color: var(--text-primary); background: var(--bg); }
+
+.board {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .board { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .board { grid-template-columns: 1fr; }
+  .hero, .filters-bar { padding-left: 16px; padding-right: 16px; }
+}
+
+.col-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.col-header {
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 16px 18px 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.col-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background: radial-gradient(ellipse at 80% 20%, white 0%, transparent 60%);
+}
+
+.col-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+}
+
+.col-icon {
+  width: 34px;
+  height: 34px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.col-badge {
+  background: rgba(255,255,255,0.22);
+  color: white;
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.col-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: white;
+  line-height: 1.3;
+  margin-top: 10px;
+  position: relative;
+}
+
+.col-body {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 80px;
+  max-height: 78vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.col-body::-webkit-scrollbar { width: 4px; }
+.col-body::-webkit-scrollbar-track { background: transparent; }
+.col-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.reto-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  transition: all 0.18s ease;
+  cursor: default;
+  position: relative;
+}
+
+.reto-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: #CBD5E1;
+  transform: translateY(-1px);
+  background: white;
+}
+
+.reto-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.reto-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.reto-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  flex: 1;
+  word-break: break-word;
+}
+
+.badge-proyecto {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-merged {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px dashed #CBD5E1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: help;
+}
+
+.reto-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.meta-row {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.meta-icon {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 12px;
+}
+
+.meta-text {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.meta-text strong {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: block;
+  margin-bottom: 1px;
+}
+
+.meta-text ul.meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.meta-text ul.meta-list li {
+  position: relative;
+  padding-left: 10px;
+  margin: 1px 0;
+}
+
+.meta-text ul.meta-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* Subsecciones para Desarrollo Sostenible dentro de la columna */
+.sub-section { margin-top: 14px; }
+.sub-section:first-child { margin-top: 0; }
+
+.sub-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: white;
+  margin-bottom: 8px;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.08);
+}
+
+.sub-section-header .sub-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sub-section-header .sub-count {
+  background: rgba(255,255,255,0.28);
+  color: white;
+  border-radius: 10px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sub-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sub-section-empty {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 8px 6px;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  gap: 8px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.empty-state i { font-size: 22px; opacity: 0.4; }
+.empty-state p { font-size: 12px; font-weight: 500; opacity: 0.7; }
+
+.footer {
+  text-align: center;
+  padding: 20px 32px;
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  letter-spacing: 0.3px;
+}
+
+#loading {
+  position: fixed; inset: 0;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  z-index: 9999;
+  transition: opacity 0.4s ease;
+}
+
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--text-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#loading p {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+}
+
+@media print {
+  .header-actions, .filters-bar, .btn-export, .btn-excel, #loading, .footer { display: none !important; }
+  .col-body { max-height: none !important; overflow: visible !important; }
+}
+
+/* Estilos exclusivos para ventana de impresión / PDF */
+.pdf-doc {
+  background: #F4F6FA;
+  --pdf-scale: 1;
+}
+.pdf-doc .pdf-hero {
+  background: #fff;
+  border-bottom: 1px solid #E2E8F0;
+  padding: calc(8px * var(--pdf-scale)) 0 calc(6px * var(--pdf-scale));
+  margin-bottom: calc(6px * var(--pdf-scale));
+}
+.pdf-doc .pdf-page {
+  width: 100%;
+  page-break-after: always;
+  break-after: page;
+}
+.pdf-doc .pdf-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+.pdf-doc .pdf-hero .hero-eyebrow { margin-bottom: calc(6px * var(--pdf-scale)); }
+.pdf-doc .pdf-hero .pill { font-size: calc(8px * var(--pdf-scale)); padding: 2px 7px; }
+.pdf-doc .pdf-hero .hero-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: calc(20pt * var(--pdf-scale));
+  margin-bottom: calc(8px * var(--pdf-scale));
+}
+.pdf-doc .pdf-hero .hero-title em { color: #FF0073; font-style: italic; }
+.pdf-doc .pdf-hero .hero-context {
+  margin-top: calc(8px * var(--pdf-scale));
+  padding: calc(8px * var(--pdf-scale)) 0 0;
+  border-top: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.pdf-doc .pdf-hero .context-label { font-size: calc(7pt * var(--pdf-scale)); }
+.pdf-doc .pdf-hero .context-value { font-size: calc(8pt * var(--pdf-scale)); }
+.pdf-doc .pdf-hero .context-divider { height: calc(24px * var(--pdf-scale)); }
+.pdf-doc .pdf-board {
+  display: grid;
+  grid-template-columns: repeat(var(--pdf-cols, 2), 1fr);
+  gap: calc(10px * var(--pdf-scale));
+  width: 100%;
+  align-items: start;
+}
+.pdf-doc .pdf-board .col-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pdf-doc .col-header {
+  border-radius: 8px 8px 0 0;
+  padding: calc(8px * var(--pdf-scale)) calc(10px * var(--pdf-scale)) calc(7px * var(--pdf-scale));
+  flex-shrink: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.pdf-doc .col-header::before { display: none; }
+.pdf-doc .col-icon {
+  width: calc(22px * var(--pdf-scale));
+  height: calc(22px * var(--pdf-scale));
+  font-size: calc(10px * var(--pdf-scale));
+}
+.pdf-doc .col-badge { font-size: calc(9px * var(--pdf-scale)); padding: 1px 7px; }
+.pdf-doc .col-name {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: calc(9.5pt * var(--pdf-scale));
+  margin-top: calc(6px * var(--pdf-scale));
+}
+.pdf-doc .col-body {
+  padding: calc(6px * var(--pdf-scale));
+  gap: calc(5px * var(--pdf-scale));
+  max-height: none !important;
+  overflow: visible !important;
+  border-radius: 0 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+}
+.pdf-doc .reto-card {
+  padding: calc(6px * var(--pdf-scale)) calc(8px * var(--pdf-scale));
+  background: #F4F6FA;
+  border-radius: 6px;
+  box-shadow: none;
+  margin-bottom: calc(4px * var(--pdf-scale));
+}
+.pdf-doc .reto-name { font-size: calc(8pt * var(--pdf-scale)); font-weight: 600; }
+.pdf-doc .reto-meta {
+  margin-top: calc(4px * var(--pdf-scale));
+  padding-top: calc(4px * var(--pdf-scale));
+  gap: calc(3px * var(--pdf-scale));
+}
+.pdf-doc .meta-text { font-size: calc(7pt * var(--pdf-scale)); line-height: 1.35; }
+.pdf-doc .meta-text strong { font-size: calc(6.5pt * var(--pdf-scale)); }
+.pdf-doc .badge-proyecto { font-size: calc(6pt * var(--pdf-scale)); }
+.pdf-doc .pdf-footer {
+  text-align: center;
+  font-size: calc(7pt * var(--pdf-scale));
+  color: #94A3B8;
+  margin-top: calc(8px * var(--pdf-scale));
+  padding-top: calc(6px * var(--pdf-scale));
+  border-top: 1px solid #E2E8F0;
+}
+.pdf-doc .pdf-page-label {
+  font-size: calc(6.5pt * var(--pdf-scale));
+  color: #94A3B8;
+  font-style: italic;
+  margin-top: calc(4px * var(--pdf-scale));
+}
+
+/* ─── Desglose Retos (table + Gantt) ─── */
+.desglose-container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  max-width: 1600px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.desglose-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 900px;
+}
+
+.desglose-table thead th {
+  background: var(--text-primary);
+  color: white;
+  padding: 10px 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: left;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.desglose-table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.desglose-table tbody tr:hover td {
+  background: #F8FAFC;
+}
+
+.desglose-table tbody tr:nth-child(even) td {
+  background: #FAFBFC;
+}
+.desglose-table tbody tr:nth-child(even):hover td {
+  background: #F1F5F9;
+}
+
+.col-reto { min-width: 200px; font-weight: 600; color: var(--text-primary); }
+.col-actividades { min-width: 220px; color: var(--text-secondary); font-size: 11.5px; }
+.col-fecha { min-width: 105px; white-space: nowrap; font-size: 11.5px; color: var(--text-secondary); }
+.col-entregables { min-width: 180px; color: var(--text-secondary); font-size: 11.5px; }
+.col-entregables span { display: block; }
+.col-indicador { min-width: 180px; color: var(--text-secondary); font-size: 11.5px; }
+
+/* Mini Gantt dentro de cada celda */
+.gantt-cell {
+  min-width: 340px;
+  padding: 6px 10px !important;
+}
+
+.gantt-header {
+  display: flex;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 2px;
+}
+
+.gantt-month-label {
+  flex: 1;
+  text-align: center;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  padding: 1px 0;
+}
+
+.gantt-track {
+  position: relative;
+  height: 22px;
+  background: #F1F5F9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.gantt-bar {
+  position: absolute;
+  top: 3px;
+  height: 16px;
+  border-radius: 3px;
+  min-width: 4px;
+  background: linear-gradient(90deg, #00B4E3, #0085AB);
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+.gantt-bar:hover { opacity: 1; box-shadow: 0 1px 4px rgba(0,180,227,0.3); }
+
+.gantt-bar-reto {
+  background: linear-gradient(90deg, #FF0073, #C40059);
+  height: 12px;
+  top: 5px;
+  opacity: 0.9;
+}
+
+.gantt-bar-reto:hover {
+  box-shadow: 0 1px 4px rgba(255,0,115,0.3);
+}
+
+.gantt-bar-act {
+  background: linear-gradient(90deg, #00B4E3, #0085AB);
+  height: 10px;
+  top: 6px;
+  opacity: 0.75;
+}
+
+.reto-group-row td {
+  background: color-mix(in srgb, var(--line-color) 8%, white) !important;
+  border-bottom: 2px solid var(--line-color) !important;
+}
+.reto-group-row:hover td {
+  background: color-mix(in srgb, var(--line-color) 14%, #f5f5f5) !important;
+}
+
+.linea-section-row td {
+  padding: 10px 12px !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid rgba(0,0,0,0.08) !important;
+  color: white;
+}
+
+/* empty state when no retos match filter */
+.desglose-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-muted);
+}
+.desglose-empty i { font-size: 28px; opacity: 0.4; margin-bottom: 10px; display: block; }
+.desglose-empty p { font-size: 13px; font-weight: 500; opacity: 0.7; }
+
+/* ─── Vista Avance ─── */
+.avance-container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  max-width: 1600px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.avance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 900px;
+}
+
+.avance-table thead th {
+  background: var(--text-primary);
+  color: white;
+  padding: 10px 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: left;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.avance-table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+.avance-table tbody tr:hover td { background: #F8FAFC; }
+.avance-table tbody tr:nth-child(even) td { background: #FAFBFC; }
+.avance-table tbody tr:nth-child(even):hover td { background: #F1F5F9; }
+
+.col-avance-pct { width: 80px; text-align: center; }
+.col-avance-obs { min-width: 200px; }
+
+.avance-input-pct {
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12px;
+  text-align: center;
+  font-family: 'DM Sans', sans-serif;
+}
+.avance-input-pct:focus { outline: none; border-color: #00B4E3; box-shadow: 0 0 0 2px rgba(0,180,227,0.15); }
+
+.avance-input-obs {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  resize: vertical;
+  min-height: 28px;
+}
+.avance-input-obs:focus { outline: none; border-color: #00B4E3; box-shadow: 0 0 0 2px rgba(0,180,227,0.15); }
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <p>Cargando dashboard...</p>
+</div>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-icon"><i class="fa-solid fa-chart-gantt"></i></div>
+      <div class="brand-text">
+        <span class="brand-title">Plan de Desarrollo Institucional</span>
+        <span class="brand-sub">Dashboard Estratégico · 2026–2030</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-excel" id="btn-cargar-excel" onclick="document.getElementById('file-excel').click()">
+        <i class="fa-solid fa-file-upload"></i>
+        Cargar Excel
+      </button>
+      <button class="btn-export-xlsx" onclick="exportExcel()">
+        <i class="fa-solid fa-file-excel"></i>
+        Exportar Excel
+      </button>
+      <button class="btn-export" onclick="exportPDF()">
+        <i class="fa-solid fa-file-pdf"></i>
+        Exportar PDF
+      </button>
+      <input type="file" id="file-excel" accept=".xlsx,.xls" style="display:none" onchange="cargarExcel(event)">
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="hero-section">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="pill pill-blue"><i class="fa-solid fa-bullseye"></i> PDI</span>
+      <span class="pill pill-year">2026–2030</span>
+    </div>
+    <h1 class="hero-title">Retos asociados al <em>PDI 2026-2030</em></h1>
+    <div class="hero-context">
+      <div class="context-item">
+        <span class="context-label">Unidad</span>
+        <span class="context-value" id="ctx-unidad">Todas las unidades</span>
+      </div>
+      <div class="context-divider"></div>
+      <div class="context-item">
+        <span class="context-label">Área</span>
+        <span class="context-value" id="ctx-area">Todas las áreas</span>
+      </div>
+      <div class="context-divider"></div>
+      <div class="context-item">
+        <span class="context-label">Líder</span>
+        <span class="context-value" id="ctx-lider">—</span>
+      </div>
+      <div class="context-divider"></div>
+      <div class="context-item">
+        <span class="context-label">Total Retos</span>
+        <span class="context-value" id="ctx-total">—</span>
+      </div>
+      <div class="context-divider"></div>
+      <div class="context-item">
+        <span class="context-label">Proyectos</span>
+        <span class="context-value" id="ctx-proyectos">—</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="view-tabs" role="tablist" aria-label="Vistas del dashboard">
+  <button class="view-tab active" data-view="lineas" onclick="setView('lineas')">Retos por Línea</button>
+  <button class="view-tab" data-view="unidad_linea" onclick="setView('unidad_linea')">Retos por Unidad</button>
+  <button class="view-tab" data-view="desglose" onclick="setView('desglose')">Desglose Retos</button>
+  <button class="view-tab" data-view="avance" onclick="setView('avance')">Avance</button>
+</div>
+
+<div class="filters-bar" id="filters-bar">
+  <div class="filters-inner">
+    <span class="filter-label"><i class="fa-solid fa-sliders" style="margin-right:4px"></i>Filtros</span>
+    <!-- Filtro unidad para tabs "lineas" y "unidad" (original) -->
+    <div class="filter-group" id="filter-unidad-group">
+      <i class="fa-solid fa-building"></i>
+      <select id="sel-unidad" onchange="onUnidadChange()">
+        <option value="">Todas las Unidades</option>
+      </select>
+    </div>
+    <!-- Filtro unidad específico para tab "Retos por Unidad" (8 unidades; valores alineados al Excel) -->
+    <div class="filter-group filter-unidad-linea" id="filter-unidad-linea-group" style="display:none">
+      <i class="fa-solid fa-sitemap"></i>
+      <select id="sel-unidad-linea" onchange="renderBoard()">
+        <option value="">Seleccione unidad…</option>
+      </select>
+    </div>
+    <div class="filter-group" id="area-filter-group">
+      <i class="fa-solid fa-layer-group"></i>
+      <select id="sel-area" onchange="renderBoard()">
+        <option value="">Todas las Áreas</option>
+      </select>
+    </div>
+    <button class="btn-reset" onclick="resetFilters()">
+      <i class="fa-solid fa-rotate-left"></i> Limpiar
+    </button>
+    <div class="stats-summary">
+      <div class="stat-chip"><span id="stat-retos">0</span>&nbsp;retos visibles</div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="board" id="board"></div>
+</main>
+
+<footer class="footer">
+  Politécnico Grancolombiano · Plan de Desarrollo Institucional 2026–2030 · Dashboard Ejecutivo
+</footer>
+
+<script>
+let RAW_DATA = [];
+let AVANCE_DATA = {};
+
+const LINEAS = [
+  { key: "Calidad e innovación educativa", color: "#FF0073", gradient: "linear-gradient(135deg, #FF0073 0%, #C40059 100%)", icon: "fa-solid fa-graduation-cap", badgeBg: "rgba(255,0,115,0.12)", badgeColor: "#FF0073" },
+  { key: "Expansión con compromiso", color: "#FFB500", gradient: "linear-gradient(135deg, #FFB500 0%, #D68F00 100%)", icon: "fa-solid fa-chart-line", badgeBg: "rgba(255,181,0,0.12)", badgeColor: "#B07800" },
+  { key: "Experiencia centrada en las personas", color: "#00B4E3", gradient: "linear-gradient(135deg, #00B4E3 0%, #0085AB 100%)", icon: "fa-solid fa-users", badgeBg: "rgba(0,180,227,0.12)", badgeColor: "#0085AB" },
+  { key: "Financiero", color: "#98CA00", gradient: "linear-gradient(135deg, #98CA00 0%, #72980A 100%)", icon: "fa-solid fa-coins", badgeBg: "rgba(152,202,0,0.12)", badgeColor: "#6B9600", dsGroup: "Desarrollo Sostenible" },
+  { key: "Ambiental", color: "#3AA76D", gradient: "linear-gradient(135deg, #3AA76D 0%, #1F6F52 100%)", icon: "fa-solid fa-tree", badgeBg: "rgba(58,167,109,0.12)", badgeColor: "#3AA76D", dsGroup: "Desarrollo Sostenible" },
+  { key: "Social", color: "#0D6E96", gradient: "linear-gradient(135deg, #0D6E96 0%, #084E6D 100%)", icon: "fa-solid fa-hands-holding-circle", badgeBg: "rgba(13,110,150,0.12)", badgeColor: "#0D6E96", dsGroup: "Desarrollo Sostenible" }
+];
+
+// Línea principal Desarrollo Sostenible usada SOLO en el tab «Retos por Unidad»:
+// se muestra como una única columna que integra las 3 subdivisiones (Financiero/Ambiental/Social)
+// según el valor de la columna «Desarrollo Sostenible» del Excel.
+const LINEA_DESARROLLO_SOSTENIBLE = {
+  key: "Desarrollo Sostenible",
+  color: "#1F7A3D",
+  gradient: "linear-gradient(135deg, #2E8B57 0%, #155D2E 100%)",
+  icon: "fa-solid fa-seedling",
+  badgeBg: "rgba(31,122,61,0.12)",
+  badgeColor: "#1F7A3D",
+  subgroups: [
+    { key: "Financiero", color: "#98CA00", gradient: "linear-gradient(135deg, #98CA00 0%, #72980A 100%)", icon: "fa-solid fa-coins", badgeBg: "rgba(152,202,0,0.12)", badgeColor: "#6B9600" },
+    { key: "Ambiental",  color: "#3AA76D", gradient: "linear-gradient(135deg, #3AA76D 0%, #1F6F52 100%)", icon: "fa-solid fa-tree",  badgeBg: "rgba(58,167,109,0.12)", badgeColor: "#3AA76D" },
+    { key: "Social",     color: "#0D6E96", gradient: "linear-gradient(135deg, #0D6E96 0%, #084E6D 100%)", icon: "fa-solid fa-hands-holding-circle", badgeBg: "rgba(13,110,150,0.12)", badgeColor: "#0D6E96" }
+  ]
+};
+
+// Las 3 líneas regulares (sin Desarrollo Sostenible) — usadas en el tab «Retos por Unidad».
+const LINEAS_REGULARES = LINEAS.filter(l => !l.dsGroup);
+
+let selectedUnidad = "";
+let selectedArea = "";
+let activeView = "lineas";
+
+function cargarExcel(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const btn = document.querySelector(".btn-excel");
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Cargando...';
+  btn.disabled = true;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = new Uint8Array(e.target.result);
+      const workbook = XLSX.read(data, { type: "array" });
+      const sheet = workbook.Sheets["Retos"];
+      if (!sheet) { alert("No se encontró la hoja 'Retos' en el archivo."); btn.innerHTML = '<i class="fa-solid fa-file-excel"></i> Cargar Excel'; btn.disabled = false; return; }
+      const json = XLSX.utils.sheet_to_json(sheet);
+      RAW_DATA = json.map(r => {
+        const lineaPDI = String(r["Linea PDI"] || "").trim();
+        const dsSub = String(r["Desarrollo Sostenible"] || "").trim();
+        const lineaPDIKey = normalizeLineaPDIKey(lineaPDI, dsSub);
+        return {
+          Unidad: r["Unidad"] || "", Area: r["Area"] || "", Proceso: r["Proceso"] || "", SubProceso: r["SubProceso"] || "",
+          Lider: r["Lider"] || "", Reto: r["Reto"] || "", Descripcion: r["Descripcion"] || "",
+          EsProyecto: r["EsProyecto"] === true || String(r["EsProyecto"] || "").toUpperCase() === "VERDADERO",
+          Indicador: r["Indicador"] || "", Linea_VA: r["Linea_VA"] || "", Objetivo_VA: r["Objetivo_VA"] || "",
+          Entregable: r["Entregable"] || "", "Linea PDI": lineaPDI, "Objetivo PDI": r["Objetivo PDI"] || "",
+          DesarrolloSostenible: dsSub, LineaPDI: lineaPDI, LineaPDIKey: lineaPDIKey,
+          FechaInicio: r["Fecha Inicio"] || r["FechaInicio"] || "",
+          FechaFin: r["Fecha Fin"] || r["FechaFin"] || "",
+          Justificacion_Asignacion: r["Justificacion_Asignacion"] || ""
+        };
+      });
+      document.getElementById("sel-unidad").innerHTML = '<option value="">Todas las Unidades</option>';
+      selectedUnidad = ""; selectedArea = "";
+      if (activeView === "desglose") {
+        populateAreasDesglose();
+      } else {
+        document.getElementById("sel-area").innerHTML = '<option value="">Todas las Áreas</option>';
+        populateUnidades();
+      }
+      renderBoard();
+      document.getElementById("btn-cargar-excel").style.display = "none";
+    } catch (err) { alert("Error al leer el archivo: " + err.message); btn.innerHTML = '<i class="fa-solid fa-file-excel"></i> Cargar Excel'; btn.disabled = false; }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function autoLoadExcel() {
+  fetch("Base retos.xlsx").then(res => { if (!res.ok) throw new Error(); return res.arrayBuffer(); })
+    .then(buf => {
+      const data = new Uint8Array(buf);
+      const workbook = XLSX.read(data, { type: "array" });
+      const sheet = workbook.Sheets["Retos"];
+      if (!sheet) throw new Error();
+      const json = XLSX.utils.sheet_to_json(sheet);
+      RAW_DATA = json.map(r => {
+        const lineaPDI = String(r["Linea PDI"] || "").trim();
+        const dsSub = String(r["Desarrollo Sostenible"] || "").trim();
+        const lineaPDIKey = normalizeLineaPDIKey(lineaPDI, dsSub);
+        return {
+          Unidad: r["Unidad"] || "", Area: r["Area"] || "", Proceso: r["Proceso"] || "", SubProceso: r["SubProceso"] || "",
+          Lider: r["Lider"] || "", Reto: r["Reto"] || "", Descripcion: r["Descripcion"] || "",
+          EsProyecto: r["EsProyecto"] === true || String(r["EsProyecto"] || "").toUpperCase() === "VERDADERO",
+          Indicador: r["Indicador"] || "", Linea_VA: r["Linea_VA"] || "", Objetivo_VA: r["Objetivo_VA"] || "",
+          Entregable: r["Entregable"] || "", "Linea PDI": lineaPDI, "Objetivo PDI": r["Objetivo PDI"] || "",
+          DesarrolloSostenible: dsSub, LineaPDI: lineaPDI, LineaPDIKey: lineaPDIKey,
+          FechaInicio: r["Fecha Inicio"] || r["FechaInicio"] || "",
+          FechaFin: r["Fecha Fin"] || r["FechaFin"] || "",
+          Justificacion_Asignacion: r["Justificacion_Asignacion"] || ""
+        };
+      });
+      document.getElementById("sel-unidad").innerHTML = '<option value="">Todas las Unidades</option>';
+      if (activeView === "desglose") {
+        populateAreasDesglose();
+      } else {
+        document.getElementById("sel-area").innerHTML = '<option value="">Todas las Áreas</option>';
+        populateUnidades();
+      }
+      renderBoard();
+      document.getElementById("btn-cargar-excel").style.display = "none";
+    })
+    .catch(() => {
+      document.getElementById("btn-cargar-excel").style.display = "";
+    });
+}
+
+function init() {
+  if (RAW_DATA.length > 0) { populateUnidades(); }
+  document.getElementById("loading").style.opacity = "0";
+  setTimeout(() => document.getElementById("loading").style.display = "none", 400);
+  autoLoadExcel();
+}
+
+function populateUnidades() {
+  const unidades = [...new Set(RAW_DATA.map(r => r.Unidad).filter(Boolean))].sort();
+  const sel = document.getElementById("sel-unidad");
+  unidades.forEach(u => { const opt = document.createElement("option"); opt.value = u; opt.textContent = u; sel.appendChild(opt); });
+  populateUnidadLineaSelect();
+}
+
+/** Select del tab «Retos por Unidad»: muestra SIEMPRE las 8 unidades consolidadas en orden institucional.
+ *  El valor de cada opción es el nombre canónico que se usa luego para filtrar
+ *  via rowBelongsToUnidadConsolidada(). */
+function populateUnidadLineaSelect() {
+  const sel = document.getElementById("sel-unidad-linea");
+  if (!sel) return;
+  const prevNorm = normalizeText(sel.value);
+  sel.innerHTML = '<option value="">Seleccione unidad…</option>';
+  UNIDADES_DEFINIDAS.forEach(def => {
+    const opt = document.createElement("option");
+    opt.value = def;
+    opt.textContent = def;
+    sel.appendChild(opt);
+  });
+  const restore = [...sel.options].find(o => normalizeText(o.value) === prevNorm);
+  if (restore) sel.value = restore.value;
+}
+
+// Las 8 unidades institucionales consolidadas que se muestran en el tab «Retos por Unidad».
+// Cada una agrupa retos del Excel cuando: (Unidad == nombre) O (Unidad == "RECTORIA" Y Area == nombre).
+const UNIDADES_DEFINIDAS = [
+  "VICERRECTORÍA ACADÉMICA",
+  "VICERRECTORÍA DEL ESTUDIANTE",
+  "VICERRECTORÍA DE CRECIMIENTO",
+  "VICERRECTORÍA FINANCIERA",
+  "SECRETARIA GENERAL",
+  "GERENCIA DE TALENTO HUMANO",
+  "GERENCIA DE PLANEACIÓN Y GESTIÓN INSTITUCIONAL",
+  "GERENCIA DE EDUCACIÓN VIRTUAL"
+];
+
+// Áreas que componen cada unidad consolidada (para el tab antiguo «unidad» / filtros de áreas).
+const UNIT_AREA_MAP = {
+  "VICERRECTORIA ACADEMICA": ["VICERRECTORÍA ACADÉMICA", "SECRETARIA ACADÉMICA", "FSCC", "FNGS", "FIDI"],
+  "VICERRECTORIA DEL ESTUDIANTE": ["VICERRECTORÍA DEL ESTUDIANTE", "GERENCIA DE TI", "GERENCIA DE SERVICIO Y PERMANENCIA", "GERENCIA DE OPERACIONES"],
+  "VICERRECTORIA DE CRECIMIENTO": ["VICERRECTORÍA DE CRECIMIENTO", "GERENCIA DE SERVICIOS CORPORATIVOS", "GERENCIA DE MERCADEO", "GERENCIA DE MATRICULAS"],
+  "VICERRECTORIA FINANCIERA": ["VICERRECTORÍA FINANCIERA", "DIRECCIÓN DE COMPRAS Y ABASTECIMIENTO", "DIRECCIÓN DE CONTABILIDAD", "DIRECCIÓN DE INFRAESTRUCTURA", "DIRECCIÓN DE RELACIONAMIENTO DE CSU", "DIRECCIÓN DE SERVICIOS ADMINISTRATIVOS", "DIRECCIÓN PLANEACIÓN FINANCIERA Y TESORERÍA"],
+  "SECRETARIA GENERAL": ["SECRETARIA GENERAL"],
+  "GERENCIA DE TALENTO HUMANO": ["GERENCIA DE TALENTO HUMANO"],
+  "GERENCIA DE PLANEACION Y GESTION INSTITUCIONAL": ["GERENCIA DE PLANEACIÓN Y GESTIÓN INSTITUCIONAL"],
+  "GERENCIA DE EDUCACION VIRTUAL": ["GERENCIA DE EDUCACIÓN VIRTUAL."]
+};
+
+function normalizeText(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[.,;:]+$/g, "") // tolera puntuación final (p.ej. "GERENCIA DE EDUCACIÓN VIRTUAL.")
+    .trim()
+    .toUpperCase();
+}
+
+// ─── Detección de retos duplicados / muy similares dentro de una unidad ────────
+// Normalización agresiva para comparar nombres de reto: minúsculas, sin acentos,
+// sin puntuación, espacios colapsados.
+function normalizeForSimilarity(s) {
+  return String(s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getCharBigrams(s) {
+  const norm = normalizeForSimilarity(s);
+  const bigrams = new Set();
+  if (norm.length < 2) {
+    if (norm.length === 1) bigrams.add(norm);
+    return bigrams;
+  }
+  for (let i = 0; i < norm.length - 1; i++) bigrams.add(norm.slice(i, i + 2));
+  return bigrams;
+}
+
+// Coeficiente de Sørensen-Dice sobre bigramas de caracteres (0..1).
+// Robusto a singular/plural, pequeñas variaciones de redacción y typos.
+function diceSimilarity(a, b) {
+  const A = getCharBigrams(a);
+  const B = getCharBigrams(b);
+  if (A.size === 0 && B.size === 0) return 1;
+  if (A.size === 0 || B.size === 0) return 0;
+  let inter = 0;
+  A.forEach(x => { if (B.has(x)) inter++; });
+  return (2 * inter) / (A.size + B.size);
+}
+
+// Stopwords en español para extraer tokens significativos (no se filtran identificadores
+// cortos como "I", "C", "2", "B1", etc., porque suelen ser claves de bloque/fase/etapa).
+const SIM_STOPWORDS = new Set([
+  "de", "del", "la", "el", "los", "las", "lo", "para", "con", "por", "que",
+  "una", "uno", "un", "y", "o", "a", "en", "su", "sus", "al", "se", "es",
+  "como", "este", "esta", "estos", "estas"
+]);
+
+function tokensSignificativos(s) {
+  return normalizeForSimilarity(s)
+    .split(" ")
+    .filter(t => t && !SIM_STOPWORDS.has(t));
+}
+
+function jaccardContainment(a, b) {
+  const ta = new Set(tokensSignificativos(a));
+  const tb = new Set(tokensSignificativos(b));
+  if (ta.size === 0 || tb.size === 0) return { containment: 0, jaccard: 0 };
+  let inter = 0;
+  ta.forEach(t => { if (tb.has(t)) inter++; });
+  const minSize = Math.min(ta.size, tb.size);
+  const union = ta.size + tb.size - inter;
+  return {
+    containment: inter / minSize,   // fracción del set más pequeño que está en el más grande
+    jaccard: inter / union
+  };
+}
+
+/**
+ * Decide si dos nombres de reto son "iguales o muy similares" usando una
+ * combinación robusta:
+ *  - Dice de bigramas de caracteres (tolera tildes, plurales y typos)
+ *  - Contención de tokens significativos (evita falsos positivos como
+ *    "REMODELACION BLOQUE I" vs "REMODELACION BLOQUE C", donde la diferencia
+ *    es un token corto pero crítico).
+ */
+function areRetosSimilares(a, b) {
+  const na = normalizeForSimilarity(a);
+  const nb = normalizeForSimilarity(b);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+
+  const dice = diceSimilarity(a, b);
+  const { containment } = jaccardContainment(a, b);
+
+  // Casi idéntico textualmente Y los tokens significativos coinciden mayoritariamente.
+  if (dice >= 0.95 && containment >= 0.70) return true;
+  // Uno contiene casi todo el otro Y la similitud textual es razonable.
+  if (containment >= 0.80 && dice >= 0.75) return true;
+
+  return false;
+}
+
+// Score de "completitud" de un reto: cuántos y qué tan largos son sus campos clave.
+// Usado para decidir cuál instancia conservar cuando hay varias muy similares.
+function completenessScore(r) {
+  const obj = String(r["Objetivo PDI"] || "").trim();
+  const ind = String(r.Indicador || "").trim();
+  const ent = Array.isArray(r.EntregablesList) && r.EntregablesList.length
+    ? r.EntregablesList
+    : ((r.Entregable || "").trim() ? [(r.Entregable || "").trim()] : []);
+  const desc = String(r.Descripcion || "").trim();
+  let score = 0;
+  if (obj)  score += 100 + Math.min(obj.length, 400) * 0.10;
+  if (ind)  score += 100 + Math.min(ind.length, 400) * 0.10;
+  if (ent.length) score += 60 * ent.length + ent.reduce((s, e) => s + Math.min(String(e).length, 400), 0) * 0.05;
+  if (desc) score += 30 + Math.min(desc.length, 400) * 0.05;
+  return score;
+}
+
+// Fusiona los entregables de `src` en `dst` evitando duplicados (case/space-insensitive).
+function mergeEntregablesInto(dst, src) {
+  const norm = e => String(e).toLowerCase().replace(/\s+/g, " ").trim();
+  const seen = new Set((dst.EntregablesList || []).map(norm));
+  (src.EntregablesList || []).forEach(e => {
+    const k = norm(e);
+    if (!seen.has(k) && k) { dst.EntregablesList.push(e); seen.add(k); }
+  });
+}
+
+/**
+ * Recibe una lista plana de "items" {reto, lineaKey, kind} y devuelve una versión
+ * deduplicada: si dos retos tienen nombres iguales o muy similares (según
+ * areRetosSimilares), se conserva solo el más completo y se fusionan los
+ * entregables del resto en él.
+ */
+function dedupeSimilarItems(items) {
+  if (items.length <= 1) return items.map(x => cloneItem(x));
+  // Orden descendente por completitud → recorremos preservando primero el más completo.
+  const sorted = [...items].sort((a, b) => completenessScore(b.reto) - completenessScore(a.reto));
+  const kept = [];
+  const taken = new Array(sorted.length).fill(false);
+
+  for (let i = 0; i < sorted.length; i++) {
+    if (taken[i]) continue;
+    const head = cloneItem(sorted[i]);
+    taken[i] = true;
+
+    for (let j = i + 1; j < sorted.length; j++) {
+      if (taken[j]) continue;
+      if (areRetosSimilares(head.reto.Reto, sorted[j].reto.Reto)) {
+        taken[j] = true;
+        mergeEntregablesInto(head.reto, sorted[j].reto);
+        head.duplicateCount = (head.duplicateCount || 0) + 1;
+      }
+    }
+    kept.push(head);
+  }
+  return kept;
+}
+
+function cloneItem(it) {
+  return {
+    reto: Object.assign({}, it.reto, { EntregablesList: [...(it.reto.EntregablesList || [])] }),
+    lineaKey: it.lineaKey,
+    kind: it.kind,
+    duplicateCount: it.duplicateCount || 0
+  };
+}
+
+function normalizeLineaPDIKey(lineaPDI, dsSub) {
+  const lineKey = normalizeText(lineaPDI);
+  if (lineKey === "DESARROLLO SOSTENIBLE") {
+    const subKey = normalizeText(dsSub) || "SOCIAL";
+    return {
+      "FINANCIERO": "Financiero",
+      "AMBIENTAL": "Ambiental",
+      "SOCIAL": "Social"
+    }[subKey] || "Social";
+  }
+  return {
+    "CALIDAD E INNOVACION EDUCATIVA": "Calidad e innovación educativa",
+    "EXPANSION CON COMPROMISO": "Expansión con compromiso",
+    "EXPERIENCIA CENTRADA EN LAS PERSONAS": "Experiencia centrada en las personas"
+  }[lineKey] || lineaPDI;
+}
+
+function getAreasForUnidad(unidad) {
+  return UNIT_AREA_MAP[normalizeText(unidad)] || [];
+}
+
+function populateAreas(unidad) {
+  const sel = document.getElementById("sel-area");
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">Todas las Áreas</option>';
+  let areas = [];
+  if (unidad) {
+    areas = getAreasForUnidad(unidad);
+    if (!areas.length) {
+      const data = RAW_DATA.filter(r => normalizeText(r.Unidad) === normalizeText(unidad));
+      areas = [...new Set(data.map(r => r.Area).filter(Boolean))].sort();
+    }
+  } else {
+    areas = [...new Set(RAW_DATA.map(r => r.Area).filter(Boolean))].sort();
+  }
+  areas.forEach(a => { const opt = document.createElement("option"); opt.value = a; opt.textContent = a; sel.appendChild(opt); });
+  if (areas.includes(prev)) sel.value = prev;
+}
+
+function onUnidadChange() {
+  selectedUnidad = document.getElementById("sel-unidad").value;
+  populateAreas(selectedUnidad);
+  selectedArea = "";
+  document.getElementById("sel-area").value = "";
+  renderBoard();
+}
+
+function resetFilters() {
+  document.getElementById("sel-unidad").value = "";
+  document.getElementById("sel-area").value = "";
+  const selLineaUnidad = document.getElementById("sel-unidad-linea");
+  if (selLineaUnidad) selLineaUnidad.value = "";
+  selectedUnidad = ""; selectedArea = "";
+  if (activeView === "desglose") {
+    populateAreasDesglose();
+  } else {
+    populateAreas("");
+  }
+  renderBoard();
+}
+
+function getFilterState() {
+  if (activeView === "unidad_linea") {
+    const unidad = document.getElementById("sel-unidad-linea").value;
+    return { unidad, area: "" };
+  }
+  if (activeView === "desglose") {
+    const area = document.getElementById("sel-area").value;
+    return { unidad: "", area };
+  }
+  const unidad = document.getElementById("sel-unidad").value;
+  const area = document.getElementById("sel-area").value;
+  return { unidad, area };
+}
+
+function showAreaEnFicha() {
+  const { unidad, area } = getFilterState();
+  if (activeView === "unidad_linea") return Boolean(unidad);
+  return activeView === "lineas" && Boolean(unidad) && !area;
+}
+
+function shouldShowAreaInCard() {
+  return activeView === "unidad" || showAreaEnFicha();
+}
+
+// Indica si un reto pertenece a una de las 8 unidades consolidadas.
+// Lógica: o bien la columna Unidad coincide directamente con la unidad consolidada,
+// o bien la Unidad es "RECTORIA" y el Area coincide con la unidad consolidada
+// (caso de las gerencias y vicerrectorías reportadas bajo Rectoría).
+function rowBelongsToUnidadConsolidada(row, unidadConsolidada) {
+  const target = normalizeText(unidadConsolidada);
+  if (!target) return false;
+  const uRow = normalizeText(row.Unidad);
+  const aRow = normalizeText(row.Area);
+  return uRow === target || (uRow === "RECTORIA" && aRow === target);
+}
+
+function getFiltered() {
+  const { unidad, area } = getFilterState();
+  if (activeView === "unidad_linea") {
+    if (!unidad) return [];
+    return RAW_DATA.filter(r => rowBelongsToUnidadConsolidada(r, unidad));
+  }
+  return RAW_DATA.filter(r => {
+    if (unidad && normalizeText(r.Unidad) !== normalizeText(unidad)) return false;
+    if (area && normalizeText(r.Area) !== normalizeText(area)) return false;
+    return true;
+  });
+}
+
+function getUniqueRetos(data, lineaKey) {
+  const indexByKey = new Map();
+  const entregablesSeenByKey = new Map();
+  const result = [];
+  const incluirAreaEnClave = showAreaEnFicha();
+  for (const row of data) {
+    if (row.LineaPDIKey !== lineaKey) continue;
+    const retoKey = (row.Reto || "").trim().toLowerCase();
+    if (!retoKey) continue;
+    const key = incluirAreaEnClave
+      ? `${retoKey}|${(row.Area || "").trim().toLowerCase()}`
+      : retoKey;
+    const entregable = (row.Entregable || "").trim();
+    const entregableKey = entregable.toLowerCase().replace(/\s+/g, " ");
+
+      if (!indexByKey.has(key)) {
+        const merged = Object.assign({}, row, { EntregablesList: [] });
+        if (entregable) {
+          merged.EntregablesList.push(entregable);
+          entregablesSeenByKey.set(key, new Set([entregableKey]));
+        } else {
+          entregablesSeenByKey.set(key, new Set());
+        }
+        indexByKey.set(key, merged);
+        result.push(merged);
+      } else {
+        const entry = indexByKey.get(key);
+        if (row.EsProyecto) entry.EsProyecto = true;
+        if (entregable) {
+          const seenSet = entregablesSeenByKey.get(key);
+          if (!seenSet.has(entregableKey)) {
+            seenSet.add(entregableKey);
+            entry.EntregablesList.push(entregable);
+          }
+        }
+      }
+  }
+  return result;
+}
+
+function getUniqueLiders(data) {
+  const liders = new Set();
+  data.forEach(r => { if (r.Lider && r.Lider.trim()) liders.add(r.Lider.trim()); });
+  return [...liders];
+}
+
+function getLineasConRetos(data) {
+  const result = [];
+  LINEAS.forEach(l => {
+    const retos = getUniqueRetos(data, l.key);
+    if (retos.length > 0) result.push({ linea: l, retos });
+  });
+  return result;
+}
+
+/**
+ * Construye las columnas para los tabs «Retos por Línea» y «Retos por Unidad»:
+ * 3 líneas regulares (cada una como {kind:"linea", linea, retos}) + 1 columna
+ * «Desarrollo Sostenible» (kind:"ds") que integra los subgrupos Financiero,
+ * Ambiental y Social. Las columnas y subgrupos sin retos NO se incluyen.
+ *
+ * Si `opts.dedupe` es true, aplica la deduplicación por similitud cross-línea
+ * usada en el tab «Retos por Unidad».
+ */
+function buildColumnasParaLineas(filtered, opts) {
+  opts = opts || {};
+  const aplicarDedupe = !!opts.dedupe;
+
+  let lineaRetos = {}, dsRetos = {};
+  if (aplicarDedupe) {
+    const r = getRetosDedupedPorUnidad(filtered);
+    lineaRetos = r.lineaRetos;
+    dsRetos = r.dsRetos;
+  } else {
+    LINEAS_REGULARES.forEach(l => { lineaRetos[l.key] = getUniqueRetos(filtered, l.key); });
+    LINEA_DESARROLLO_SOSTENIBLE.subgroups.forEach(sg => { dsRetos[sg.key] = getUniqueRetos(filtered, sg.key); });
+  }
+
+  const columnas = [];
+  LINEAS_REGULARES.forEach(l => {
+    const retos = lineaRetos[l.key] || [];
+    if (retos.length > 0) columnas.push({ kind: "linea", linea: l, retos });
+  });
+
+  const subgrupos = LINEA_DESARROLLO_SOSTENIBLE.subgroups
+    .map(sg => ({ sub: sg, retos: dsRetos[sg.key] || [] }))
+    .filter(g => g.retos.length > 0);
+
+  if (subgrupos.length > 0) {
+    const totalDS = subgrupos.reduce((s, g) => s + g.retos.length, 0);
+    columnas.push({ kind: "ds", linea: LINEA_DESARROLLO_SOSTENIBLE, subgrupos, total: totalDS });
+  }
+
+  return columnas;
+}
+
+function getDashboardStats(data) {
+  const allSeen = new Set();
+  let totalRetos = 0, totalProyectos = 0;
+  getLineasConRetos(data).forEach(({ retos }) => {
+    retos.forEach(r => {
+      const k = (r.Reto || "").trim().toLowerCase();
+      if (!allSeen.has(k)) { allSeen.add(k); totalRetos++; }
+      if (r.EsProyecto) totalProyectos++;
+    });
+  });
+  return { totalRetos, totalProyectos, liders: getUniqueLiders(data) };
+}
+
+function hexArgb(hex) {
+  return "FF" + String(hex || "#000000").replace("#", "").toUpperCase();
+}
+
+function borderThin(color) {
+  const c = { argb: hexArgb(color || "#E2E8F0") };
+  return { top: c, left: c, bottom: c, right: c };
+}
+
+async function exportExcel() {
+  const btn = document.querySelector(".btn-export-xlsx");
+  if (typeof ExcelJS === "undefined") {
+    alert("No se cargó la librería Excel. Verifique su conexión e intente de nuevo.");
+    return;
+  }
+  if (RAW_DATA.length === 0) {
+    alert("Primero cargue el archivo Base retos.xlsx con el botón «Cargar Excel».");
+    return;
+  }
+
+  const filtered = getFiltered();
+  const prevHtml = btn.innerHTML;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generando...';
+  btn.disabled = true;
+
+  try {
+    const { unidad: uSel, area: aSel } = getFilterState();
+    const unidad = uSel || "Todas";
+    const area = activeView === "unidad_linea" ? "—" : (aSel || "Todas");
+    const stats = getDashboardStats(filtered);
+    const liderStr = stats.liders.length ? stats.liders.join(", ") : "—";
+    const filename = `PDI_${unidad.replace(/\s+/g, "_")}_${String(area).replace(/\s+/g, "_")}_2026-2030.xlsx`;
+    const unidadGroups = activeView === "unidad" ? getUnidadGroups(filtered) : null;
+    if (activeView === "unidad" && (!unidadGroups || unidadGroups.length === 0)) {
+      alert("No hay retos para exportar con los filtros actuales.");
+      btn.innerHTML = prevHtml;
+      btn.disabled = false;
+      return;
+    }
+    const lineasMode = activeView === "lineas" || activeView === "unidad_linea";
+    const columnasExport = lineasMode ? buildColumnasParaLineas(filtered, { dedupe: activeView === "unidad_linea" }) : null;
+    if (lineasMode && (!columnasExport || columnasExport.length === 0)) {
+      alert("No hay retos para exportar con los filtros actuales.");
+      btn.innerHTML = prevHtml;
+      btn.disabled = false;
+      return;
+    }
+
+    let wb = new ExcelJS.Workbook();
+    wb.creator = "Dashboard PDI";
+    wb.created = new Date();
+
+    if (activeView === "desglose") {
+      const ws = wb.addWorksheet("Desglose Retos", {
+        views: [{ showGridLines: false }],
+        properties: { defaultRowHeight: 16 }
+      });
+      ws.columns = [
+        { header: "#", key: "num", width: 4 },
+        { header: "OBJETIVO PDI", key: "objetivo", width: 36 },
+        { header: "RETO", key: "reto", width: 40 },
+        { header: "ACTIVIDADES", key: "actividades", width: 40 },
+        { header: "F. INICIO", key: "fechaInicio", width: 14 },
+        { header: "F. FIN", key: "fechaFin", width: 14 }
+      ];
+      ws.getRow(1).font = { bold: true, color: { argb: "FF0F172A" } };
+      let currentRow = 3;
+      ws.mergeCells(1, 1, 1, 6);
+      const titleCell = ws.getCell(1, 1);
+      titleCell.value = {
+        richText: [
+          { text: "Desglose Retos - ", font: { name: "Calibri", size: 16, bold: true, color: { argb: "FF0F172A" } } },
+          { text: "PDI 2026-2030", font: { name: "Calibri", size: 16, italic: true, color: { argb: "FFFF0073" } } }
+        ]
+      };
+      titleCell.alignment = { vertical: "middle", horizontal: "left" };
+      ws.getRow(2).height = 6;
+
+      // Build grouped data (same logic as renderDesgloseRetos)
+      const areaF = document.getElementById("sel-area").value;
+      const lineaLookup = {};
+      LINEAS.forEach(l => { lineaLookup[l.key] = l; });
+      LINEA_DESARROLLO_SOSTENIBLE.subgroups.forEach(sg => { lineaLookup[sg.key] = sg; });
+
+      const lineaGroups = new Map();
+      filtered.forEach(row => {
+        if (areaF && normalizeText(row.Area) !== normalizeText(areaF)) return;
+        const lk = row.LineaPDIKey;
+        if (!lk) return;
+        if (!lineaGroups.has(lk)) {
+          lineaGroups.set(lk, { lineaKey: lk, retoMap: new Map() });
+        }
+        const lg = lineaGroups.get(lk);
+        const retoKey = (row.Reto || "").trim().toLowerCase();
+        if (!retoKey) return;
+        if (!lg.retoMap.has(retoKey)) {
+          lg.retoMap.set(retoKey, {
+            Reto: row.Reto,
+            "Objetivo PDI": row["Objetivo PDI"] || "",
+            DesarrolloSostenible: row.DesarrolloSostenible || "",
+            Indicador: row.Indicador || "",
+            activities: []
+          });
+        }
+        const entry = lg.retoMap.get(retoKey);
+        const descKey = (row.Descripcion || "").trim().toLowerCase();
+        let act = entry.activities.find(a => (a.Descripcion || "").trim().toLowerCase() === descKey);
+        if (!act) {
+          act = {
+            Descripcion: row.Descripcion || "",
+            FechaInicio: row.FechaInicio,
+            FechaFin: row.FechaFin,
+            EntregablesList: [],
+            firstDate: parseExcelDate(row.FechaInicio),
+            lastDate: parseExcelDate(row.FechaFin)
+          };
+          entry.activities.push(act);
+        }
+        if (row.Entregable) {
+          const norm = row.Entregable.toLowerCase().trim();
+          if (!act.EntregablesList.some(e => e.toLowerCase().trim() === norm)) {
+            act.EntregablesList.push(row.Entregable);
+          }
+        }
+        const ds = parseExcelDate(row.FechaInicio);
+        const de = parseExcelDate(row.FechaFin);
+        if (ds && (!act.firstDate || ds < act.firstDate)) { act.firstDate = ds; act.FechaInicio = row.FechaInicio; }
+        if (de && (!act.lastDate || de > act.lastDate)) { act.lastDate = de; act.FechaFin = row.FechaFin; }
+      });
+
+      const orderedLineas = [];
+      const addedLineaKeys = new Set();
+      LINEAS.forEach(l => {
+        if (lineaGroups.has(l.key) && !addedLineaKeys.has(l.key)) {
+          orderedLineas.push({ def: l, grupo: lineaGroups.get(l.key) });
+          addedLineaKeys.add(l.key);
+        }
+      });
+      LINEA_DESARROLLO_SOSTENIBLE.subgroups.forEach(sg => {
+        if (lineaGroups.has(sg.key) && !addedLineaKeys.has(sg.key)) {
+          orderedLineas.push({ def: sg, grupo: lineaGroups.get(sg.key) });
+          addedLineaKeys.add(sg.key);
+        }
+      });
+
+      let retoIdx = 0;
+      orderedLineas.forEach(({ def: lineaDef, grupo }) => {
+        // Linea section header
+        ws.mergeCells(currentRow, 1, currentRow, 6);
+        const lhCell = ws.getCell(currentRow, 1);
+        const totalActs = [...grupo.retoMap.values()].reduce((s, r) => s + r.activities.length, 0);
+        lhCell.value = `${lineaDef.dsGroup ? lineaDef.dsGroup + " - " + lineaDef.key : lineaDef.key}  (${grupo.retoMap.size} retos · ${totalActs} activ.)`;
+        lhCell.font = { size: 11, bold: true, color: { argb: "FFFFFFFF" } };
+        lhCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: hexArgb(lineaDef.color) } };
+        lhCell.alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+        ws.getRow(currentRow).height = 24;
+        currentRow++;
+
+        // Sub-header
+        ws.getRow(currentRow).values = ["", "OBJETIVO PDI", "RETO", "ACTIVIDAD", "F. INICIO", "F. FIN"];
+        ws.getRow(currentRow).font = { bold: true, size: 9, color: { argb: "FF475569" } };
+        ws.getRow(currentRow).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+        currentRow++;
+
+        const retos = [...grupo.retoMap.values()];
+        retos.forEach(r => {
+      r.activities.sort((a, b) => {
+        const A = (a.Descripcion || "").includes("Implementación de la IA");
+        const B = (b.Descripcion || "").includes("Implementación de la IA");
+        if (A !== B) return A ? 1 : -1;
+        if (!a.firstDate && !b.firstDate) return 0;
+        if (!a.firstDate) return 1;
+        if (!b.firstDate) return -1;
+        return a.firstDate - b.firstDate;
+      });
+          retoIdx++;
+          let retoFirst = null, retoLast = null;
+          r.activities.forEach(a => {
+            if (a.firstDate && (!retoFirst || a.firstDate < retoFirst)) retoFirst = a.firstDate;
+            if (a.lastDate && (!retoLast || a.lastDate > retoLast)) retoLast = a.lastDate;
+          });
+
+          // Reto row
+          ws.mergeCells(currentRow, 3, currentRow, 4);
+          ws.getCell(currentRow, 3).value = `${retoIdx}. ${r.Reto}`;
+          ws.getCell(currentRow, 1).value = "";
+          ws.getCell(currentRow, 2).value = r["Objetivo PDI"] || "";
+          ws.getCell(currentRow, 5).value = retoFirst ? formatFecha(retoFirst) : "";
+          ws.getCell(currentRow, 6).value = retoLast ? formatFecha(retoLast) : "";
+          ws.getRow(currentRow).font = { size: 9, color: { argb: "FF475569" } };
+          ws.getCell(currentRow, 3).font = { size: 10, bold: true, color: { argb: "FF0F172A" } };
+          ws.getRow(currentRow).height = 22;
+          currentRow++;
+
+          // Activity rows
+          r.activities.forEach(act => {
+            const fIni = act.firstDate ? formatFecha(act.firstDate) : "";
+            const fFin = act.lastDate ? formatFecha(act.lastDate) : "";
+            ws.addRow({
+              num: "", objetivo: "", reto: "",
+              actividades: act.Descripcion,
+              fechaInicio: fIni, fechaFin: fFin
+            });
+            const row = ws.getRow(currentRow);
+            row.alignment = { wrapText: true, vertical: "top" };
+            row.height = Math.max(20, Math.ceil((act.Descripcion || "").length / 50) * 14);
+            currentRow++;
+          });
+        });
+      });
+
+      ws.pageSetup = {
+        orientation: "landscape",
+        fitToPage: true,
+        fitToWidth: 1,
+        fitToHeight: 0,
+        margins: { left: 0.5, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 }
+      };
+      const buffer = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> Exportado';
+      setTimeout(() => { btn.innerHTML = prevHtml; btn.disabled = false; }, 2000);
+      return;
+    }
+
+    if (activeView === "unidad") {
+      const ws = wb.addWorksheet("Retos por Unidad", {
+        views: [{ showGridLines: false }],
+        properties: { defaultRowHeight: 16 }
+      });
+      ws.columns = [
+        { header: "UNIDAD", key: "unidad", width: 28 },
+        { header: "ÁREA", key: "area", width: 28 },
+        { header: "RETO", key: "reto", width: 40 },
+        { header: "OBJETIVO PDI", key: "objetivo", width: 42 },
+        { header: "ENTREGABLE(S)", key: "entregable", width: 42 },
+        { header: "INDICADOR", key: "indicador", width: 36 }
+      ];
+      ws.getRow(1).font = { bold: true, color: { argb: "FF0F172A" } };
+      let currentRow = 3;
+      ws.mergeCells(1, 1, 1, 6);
+      const titleCell = ws.getCell(1, 1);
+      titleCell.value = {
+        richText: [
+          { text: "Retos por Unidad - ", font: { name: "Calibri", size: 16, bold: true, color: { argb: "FF0F172A" } } },
+          { text: "PDI 2026-2030", font: { name: "Calibri", size: 16, italic: true, color: { argb: "FFFF0073" } } }
+        ]
+      };
+      titleCell.alignment = { vertical: "middle", horizontal: "left" };
+      ws.getRow(2).height = 6;
+      unidadGroups.forEach(group => {
+        ws.mergeCells(currentRow, 1, currentRow, 6);
+        const headerCell = ws.getCell(currentRow, 1);
+        headerCell.value = `${group.header} (${group.items.length})`;
+        headerCell.font = { bold: true, color: { argb: "FFFFFFFF" } };
+        headerCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0F172A" } };
+        headerCell.alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+        ws.getRow(currentRow).height = 24;
+        currentRow += 1;
+        ws.getRow(currentRow).values = ["UNIDAD", "ÁREA", "RETO", "OBJETIVO PDI", "ENTREGABLES", "INDICADOR"];
+        ws.getRow(currentRow).font = { bold: true, color: { argb: "FF475569" } };
+        currentRow += 1;
+        group.items.forEach(item => {
+          ws.addRow({
+            unidad: item.Unidad,
+            area: item.Area,
+            reto: item.Reto,
+            objetivo: item["Objetivo PDI"],
+            entregable: Array.isArray(item.EntregablesList) && item.EntregablesList.length ? item.EntregablesList.join("\n") : (item.Entregable || ""),
+            indicador: item.Indicador || ""
+          });
+          const row = ws.getRow(currentRow);
+          row.alignment = { wrapText: true, vertical: "top" };
+          row.height = 24;
+          currentRow += 1;
+        });
+        currentRow += 1;
+      });
+      ws.pageSetup = {
+        orientation: "landscape",
+        fitToPage: true,
+        fitToWidth: 1,
+        fitToHeight: 0,
+        margins: { left: 0.5, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 }
+      };
+      const buffer = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> Exportado';
+      setTimeout(() => { btn.innerHTML = prevHtml; btn.disabled = false; }, 2000);
+      return;
+    }
+
+    const MARGIN_COL = 1;
+    const BLOCK_COLS = 4;
+    const SPAN = 3;
+    const numBlocks = columnasExport.length;
+    const contentStartCol = MARGIN_COL + 1;
+    const lastColNum = MARGIN_COL + numBlocks * BLOCK_COLS;
+    const colBlockStart = (idx) => MARGIN_COL + idx * BLOCK_COLS + 1;
+
+    wb.creator = "Dashboard PDI";
+    wb.created = new Date();
+    const ws = wb.addWorksheet("Dashboard PDI", {
+      views: [{ showGridLines: false }],
+      properties: { defaultRowHeight: 16 }
+    });
+
+    ws.getColumn(MARGIN_COL).width = 3;
+    for (let b = 0; b < numBlocks; b++) {
+      const base = colBlockStart(b);
+      ws.getColumn(base).width = 26;
+      ws.getColumn(base + 1).width = 26;
+      ws.getColumn(base + 2).width = 26;
+      if (b < numBlocks - 1) ws.getColumn(base + 3).width = 1.5;
+    }
+
+    ws.mergeCells(1, contentStartCol, 1, lastColNum);
+    const titleCell = ws.getCell(1, contentStartCol);
+    titleCell.value = {
+      richText: [
+        { text: "Retos asociados al ", font: { name: "Calibri", size: 18, bold: true, color: { argb: "FF0F172A" } } },
+        { text: "PDI 2026-2030", font: { name: "Calibri", size: 18, bold: true, italic: true, color: { argb: "FFFF0073" } } }
+      ]
+    };
+    titleCell.alignment = { vertical: "middle", horizontal: "left" };
+    titleCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFFFFF" } };
+    ws.getRow(1).height = 32;
+
+    const ctxLabels = ["UNIDAD", "ÁREA", "LÍDER", "TOTAL RETOS", "PROYECTOS"];
+    const ctxValues = [unidad, area, liderStr, String(stats.totalRetos), String(stats.totalProyectos)];
+    let ctxCol = contentStartCol;
+    ctxLabels.forEach((label, i) => {
+      const lc = ws.getCell(2, ctxCol);
+      lc.value = label;
+      lc.font = { size: 8, bold: true, color: { argb: "FF94A3B8" } };
+      lc.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+      const vc = ws.getCell(3, ctxCol);
+      ws.mergeCells(3, ctxCol, 3, ctxCol + 1);
+      vc.value = ctxValues[i];
+      vc.font = { size: 10, bold: true, color: { argb: "FF0F172A" } };
+      vc.alignment = { wrapText: true, vertical: "top" };
+      ctxCol += 2;
+    });
+    ws.getRow(2).height = 14;
+    ws.getRow(3).height = 22;
+
+    ws.mergeCells(4, contentStartCol, 4, lastColNum);
+    ws.getCell(4, contentStartCol).border = { bottom: { style: "medium", color: { argb: "FFE2E8F0" } } };
+    ws.getRow(4).height = 6;
+
+    const rowPtr = columnasExport.map(() => 5);
+
+    /** Renderiza una ficha de reto en la columna `colStart`, usando el color de
+     *  `colorOwner` (línea regular o subgrupo de DS) para los bordes laterales. */
+    function renderRetoCard(reto, colStart, idx, colorOwner) {
+      const cardStart = rowPtr[idx];
+      const retoName = (reto.Reto || "").trim();
+      const objetivo = (reto["Objetivo PDI"] || "").trim();
+      const entregablesList = Array.isArray(reto.EntregablesList) && reto.EntregablesList.length
+        ? reto.EntregablesList
+        : ((reto.Entregable || "").trim() ? [(reto.Entregable || "").trim()] : []);
+      const indicador = (reto.Indicador || "").trim();
+      const proyecto = reto.EsProyecto ? "  [PROYECTO]" : "";
+      const ownerColor = colorOwner.color;
+
+      ws.mergeCells(cardStart, colStart, cardStart, colStart + SPAN - 1);
+      const nameCell = ws.getCell(cardStart, colStart);
+      nameCell.value = retoName + proyecto;
+      nameCell.font = { size: 10, bold: true, color: { argb: "FF0F172A" } };
+      nameCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F6FA" } };
+      nameCell.alignment = { wrapText: true, vertical: "top", indent: 1 };
+      nameCell.border = {
+        top: { style: "thin", color: { argb: hexArgb("#E2E8F0") } },
+        left: { style: "medium", color: { argb: hexArgb(ownerColor) } },
+        bottom: { style: "thin", color: { argb: hexArgb("#E2E8F0") } },
+        right: { style: "thin", color: { argb: hexArgb("#E2E8F0") } }
+      };
+      ws.getRow(cardStart).height = 22;
+      let cur = cardStart + 1;
+
+      const addField = (label, text) => {
+        if (!text) return;
+        ws.mergeCells(cur, colStart, cur, colStart + SPAN - 1);
+        const labelCell = ws.getCell(cur, colStart);
+        labelCell.value = label;
+        labelCell.font = { size: 8, bold: true, color: { argb: "FF64748B" } };
+        labelCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFFFFF" } };
+        cur++;
+        ws.mergeCells(cur, colStart, cur, colStart + SPAN - 1);
+        const valCell = ws.getCell(cur, colStart);
+        valCell.value = text;
+        valCell.font = { size: 9, color: { argb: "FF475569" } };
+        valCell.alignment = { wrapText: true, vertical: "top", indent: 1 };
+        valCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFFFFF" } };
+        valCell.border = {
+          left: { style: "medium", color: { argb: hexArgb(ownerColor) } },
+          right: { style: "thin", color: { argb: hexArgb("#E2E8F0") } }
+        };
+        let totalLines = 0;
+        String(text).split("\n").forEach(line => {
+          totalLines += Math.max(1, Math.ceil(line.length / 55));
+        });
+        ws.getRow(cur).height = Math.min(180, 14 + totalLines * 11);
+        cur++;
+      };
+
+      const addEntregablesField = (items) => {
+        if (!items || !items.length) return;
+        if (items.length === 1) {
+          addField("ENTREGABLE", items[0]);
+          return;
+        }
+        const text = items.map(e => "• " + e).join("\n");
+        addField("ENTREGABLES", text);
+      };
+
+      if (showAreaEnFicha()) addField("ÁREA RESPONSABLE", (reto.Area || "").trim());
+      addField("OBJETIVO PDI", objetivo);
+      addEntregablesField(entregablesList);
+      addField("INDICADOR", indicador);
+
+      ws.mergeCells(cur, colStart, cur, colStart + SPAN - 1);
+      ws.getCell(cur, colStart).border = {
+        bottom: { style: "thin", color: { argb: hexArgb("#E2E8F0") } },
+        left: { style: "medium", color: { argb: hexArgb(ownerColor) } },
+        right: { style: "thin", color: { argb: hexArgb("#E2E8F0") } }
+      };
+      ws.getRow(cur).height = 6;
+      rowPtr[idx] = cur + 2;
+    }
+
+    columnasExport.forEach((col, idx) => {
+      const colStart = colBlockStart(idx);
+      const r = rowPtr[idx];
+      const lineaPrincipal = col.linea;
+      const totalRetos = col.kind === "ds" ? col.total : col.retos.length;
+
+      // Header principal de la columna
+      ws.mergeCells(r, colStart, r, colStart + SPAN - 1);
+      const hCell = ws.getCell(r, colStart);
+      hCell.value = `${lineaPrincipal.key}  (${totalRetos})`;
+      hCell.font = { name: "Calibri", size: 11, bold: true, color: { argb: "FFFFFFFF" } };
+      hCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: hexArgb(lineaPrincipal.color) } };
+      hCell.alignment = { vertical: "middle", horizontal: "left", wrapText: true, indent: 1 };
+      hCell.border = borderThin(lineaPrincipal.color);
+      ws.getRow(r).height = 28;
+      rowPtr[idx] = r + 1;
+
+      if (col.kind === "linea") {
+        col.retos.forEach(reto => renderRetoCard(reto, colStart, idx, lineaPrincipal));
+      } else {
+        // Columna integrada Desarrollo Sostenible: sub-header + fichas por cada subgrupo.
+        col.subgrupos.forEach(({ sub, retos }) => {
+          const subR = rowPtr[idx];
+          ws.mergeCells(subR, colStart, subR, colStart + SPAN - 1);
+          const subHCell = ws.getCell(subR, colStart);
+          subHCell.value = `${sub.key}  (${retos.length})`;
+          subHCell.font = { name: "Calibri", size: 9.5, bold: true, color: { argb: "FFFFFFFF" } };
+          subHCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: hexArgb(sub.color) } };
+          subHCell.alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+          subHCell.border = borderThin(sub.color);
+          ws.getRow(subR).height = 20;
+          rowPtr[idx] = subR + 1;
+
+          retos.forEach(reto => renderRetoCard(reto, colStart, idx, sub));
+        });
+      }
+    });
+
+    const maxRow = Math.max(...rowPtr) + 1;
+    for (let r = 1; r <= maxRow; r++) {
+      const marginCell = ws.getCell(r, MARGIN_COL);
+      marginCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFFFFF" } };
+      marginCell.border = {};
+    }
+    ws.mergeCells(maxRow, contentStartCol, maxRow, lastColNum);
+    const foot = ws.getCell(maxRow, contentStartCol);
+    foot.value = "Politécnico Grancolombiano · Plan de Desarrollo Institucional 2026–2030 · Dashboard Ejecutivo";
+    foot.font = { size: 8, italic: true, color: { argb: "FF94A3B8" } };
+    foot.alignment = { horizontal: "center", vertical: "middle" };
+    foot.border = { top: { style: "thin", color: { argb: hexArgb("#E2E8F0") } } };
+    ws.getRow(maxRow).height = 18;
+
+    ws.pageSetup = {
+      orientation: "landscape",
+      fitToPage: true,
+      fitToWidth: 1,
+      fitToHeight: 0,
+      margins: { left: 0.5, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 }
+    };
+
+    const buffer = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> Exportado';
+    setTimeout(() => { btn.innerHTML = prevHtml; btn.disabled = false; }, 2000);
+  } catch (e) {
+    alert("Error al generar Excel: " + e.message);
+    btn.innerHTML = prevHtml;
+    btn.disabled = false;
+  }
+}
+
+function renderBoard() {
+  const boardEl = document.getElementById("board");
+  boardEl.style.display = "";
+  boardEl.style.gridTemplateColumns = "";
+  const filtered = getFiltered();
+  const { unidad, area } = getFilterState();
+  selectedUnidad = unidad;
+  selectedArea = area;
+  document.getElementById("ctx-unidad").textContent = unidad || (activeView === "unidad_linea" ? "Seleccione unidad" : "Todas las unidades");
+  document.getElementById("ctx-area").textContent = activeView === "unidad_linea" ? "—" : (area || "Todas las áreas");
+  const liders = getUniqueLiders(filtered.filter(r => {
+    if (!r.LineaPDIKey || !(r.Reto || "").trim()) return false;
+    if (activeView === "desglose" && !AREAS_DESGLOSE.some(a => normalizeText(a) === normalizeText(r.Area))) return false;
+    return true;
+  }));
+  document.getElementById("ctx-lider").textContent = liders.length ? liders.join(", ") : "—";
+
+  let totalRetos = 0, totalProyectos = 0;
+  if (activeView === "unidad_linea" && unidad) {
+    // En este tab los retos se consolidan/deduplican por similitud dentro de la unidad,
+    // por eso los contadores se calculan con la versión deduplicada.
+    const ded = getRetosDedupedPorUnidad(filtered);
+    totalRetos = ded.totalRetos;
+    totalProyectos = ded.totalProyectos;
+  } else {
+    const allSeen = new Set();
+    LINEAS.forEach(l => {
+      const retos = getUniqueRetos(filtered, l.key);
+      retos.forEach(r => {
+        const k = (r.Reto || "").trim().toLowerCase();
+        if (!allSeen.has(k)) { allSeen.add(k); totalRetos++; }
+        if (r.EsProyecto) totalProyectos++;
+      });
+    });
+  }
+  document.getElementById("ctx-total").textContent = totalRetos;
+  document.getElementById("ctx-proyectos").textContent = totalProyectos;
+  document.getElementById("stat-retos").textContent = totalRetos;
+  const board = document.getElementById("board"); board.innerHTML = "";
+  if (RAW_DATA.length === 0) {
+    const placeholderLines = activeView === "unidad"
+      ? [{ key: "Unidad" }, { key: "Área" }]
+      : [...LINEAS_REGULARES, LINEA_DESARROLLO_SOSTENIBLE]; // 4 columnas (3 regulares + DS)
+    board.style.gridTemplateColumns = `repeat(${placeholderLines.length}, 1fr)`;
+    placeholderLines.forEach(l => {
+      const wrap = document.createElement("div"); wrap.className = "col-wrap";
+      const h = document.createElement("div"); h.className = "col-header"; h.style.background = activeView === "unidad" ? "linear-gradient(135deg, #94A3B8 0%, #64748B 100%)" : l.gradient;
+      h.innerHTML = `<div class="col-header-top"><div class="col-icon"><i class="${activeView === "unidad" ? "fa-solid fa-building" : l.icon}"></i></div><span class="col-badge">0</span></div><div class="col-name">${l.key}</div>`;
+      const b = document.createElement("div"); b.className = "col-body";
+      b.innerHTML = `<div class="empty-state"><i class="fa-solid fa-file-excel"></i><p>Cargue el archivo Base retos.xlsx con el botón "Cargar Excel"</p></div>`;
+      wrap.appendChild(h); wrap.appendChild(b); board.appendChild(wrap);
+    });
+    return;
+  }
+
+  if (activeView === "lineas") {
+    renderBoardPorLineas(filtered, board, { dedupe: false });
+    return;
+  }
+
+  if (activeView === "unidad_linea") {
+    if (!unidad) {
+      board.style.gridTemplateColumns = "1fr";
+      board.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;text-align:center;max-width:600px;margin:0 auto"><i class="fa-solid fa-sitemap" style="font-size:32px;color:#94A3B8"></i><p style="margin-top:14px;line-height:1.5">Seleccione una de las <strong>8 unidades</strong> en el filtro superior. Se mostrarán las <strong>4 líneas del PDI</strong> con los retos consolidados de esa unidad (incluyendo retos reportados bajo «Rectoría» con esa unidad como área).<br><span style="font-size:11px;color:#94A3B8">La línea <em>Desarrollo Sostenible</em> integra las tres vertientes: <strong>Financiero · Ambiental · Social</strong>.</span></p></div>`;
+      return;
+    }
+    renderBoardPorLineas(filtered, board, { dedupe: true });
+    return;
+  }
+
+  if (activeView === "desglose") {
+    renderDesgloseRetos();
+    return;
+  }
+
+  if (activeView === "avance") {
+    renderAvanceRetos();
+    return;
+  }
+
+  if (activeView !== "unidad") {
+    board.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:60px"><i class="fa-regular fa-circle-dot"></i><p>Vista no disponible</p></div>`;
+    return;
+  }
+
+  const unidadGroups = getUnidadGroups(filtered);
+  if (unidadGroups.length === 0) {
+    board.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:60px"><i class="fa-regular fa-circle-dot"></i><p>Sin retos para este filtro</p></div>`;
+    return;
+  }
+  board.style.gridTemplateColumns = `repeat(${unidadGroups.length}, 1fr)`;
+  unidadGroups.forEach(group => {
+    const wrap = document.createElement("div"); wrap.className = "col-wrap";
+    const header = document.createElement("div"); header.className = "col-header"; header.style.background = "linear-gradient(135deg, #0F172A 0%, #475569 100%)";
+    header.innerHTML = `<div class="col-header-top"><div class="col-icon"><i class="fa-solid fa-layer-group"></i></div><span class="col-badge">${group.items.length}</span></div><div class="col-name">${group.header}</div>`;
+    const body = document.createElement("div"); body.className = "col-body";
+    group.items.forEach(r => body.appendChild(createCard(r, { color: "#0F172A", badgeBg: "rgba(15,23,42,0.12)", badgeColor: "#0F172A" })));
+    wrap.appendChild(header); wrap.appendChild(body); board.appendChild(wrap);
+  });
+}
+
+/**
+ * Construye los retos del tab «Retos por Unidad» con DEDUPLICACIÓN cross-línea
+ * dentro de la unidad: si dos retos tienen nombres iguales o muy similares,
+ * solo se conserva el más completo (y se fusionan sus entregables).
+ *
+ * Devuelve { lineaRetos: {key: retos[]}, dsRetos: {key: retos[]}, totalRetos, totalProyectos }.
+ */
+function getRetosDedupedPorUnidad(filtered) {
+  const items = [];
+  LINEAS_REGULARES.forEach(l => {
+    getUniqueRetos(filtered, l.key).forEach(r => items.push({ reto: r, lineaKey: l.key, kind: "linea" }));
+  });
+  LINEA_DESARROLLO_SOSTENIBLE.subgroups.forEach(sg => {
+    getUniqueRetos(filtered, sg.key).forEach(r => items.push({ reto: r, lineaKey: sg.key, kind: "ds" }));
+  });
+
+  const deduped = dedupeSimilarItems(items);
+
+  const lineaRetos = {};
+  LINEAS_REGULARES.forEach(l => { lineaRetos[l.key] = []; });
+  const dsRetos = {};
+  LINEA_DESARROLLO_SOSTENIBLE.subgroups.forEach(sg => { dsRetos[sg.key] = []; });
+
+  let totalProyectos = 0;
+  deduped.forEach(it => {
+    if (it.duplicateCount > 0) it.reto._mergedCount = it.duplicateCount;
+    if (it.reto.EsProyecto) totalProyectos++;
+    if (it.kind === "ds") dsRetos[it.lineaKey].push(it.reto);
+    else lineaRetos[it.lineaKey].push(it.reto);
+  });
+
+  return { lineaRetos, dsRetos, totalRetos: deduped.length, totalProyectos };
+}
+
+/**
+ * Render unificado para los tabs «Retos por Línea» y «Retos por Unidad»:
+ * 4 columnas — las 3 líneas regulares + 1 columna «Desarrollo Sostenible»
+ * que integra visualmente las 3 subdivisiones (Financiero, Ambiental, Social)
+ * según la columna «Desarrollo Sostenible» del Excel.
+ *
+ * Reglas:
+ *  - Columnas y subsecciones SIN retos NO se renderizan (no se muestran fichas ni
+ *    placeholders "Sin retos en X").
+ *  - Si `opts.dedupe` es true, aplica deduplicación por similitud cross-línea
+ *    (caso del tab «Retos por Unidad»).
+ */
+function renderBoardPorLineas(filtered, board, opts) {
+  const columnas = buildColumnasParaLineas(filtered, opts);
+
+  if (columnas.length === 0) {
+    board.style.gridTemplateColumns = "1fr";
+    board.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:60px"><i class="fa-regular fa-circle-dot"></i><p>Sin retos para este filtro</p></div>`;
+    return;
+  }
+
+  board.style.gridTemplateColumns = `repeat(${columnas.length}, 1fr)`;
+  columnas.forEach(col => {
+    const wrap = document.createElement("div"); wrap.className = "col-wrap";
+    const header = document.createElement("div"); header.className = "col-header";
+    header.style.background = col.linea.gradient;
+
+    if (col.kind === "linea") {
+      header.innerHTML = `<div class="col-header-top"><div class="col-icon"><i class="${col.linea.icon}"></i></div><span class="col-badge">${col.retos.length}</span></div><div class="col-name">${col.linea.key}</div>`;
+      const body = document.createElement("div"); body.className = "col-body";
+      col.retos.forEach(r => body.appendChild(createCard(r, col.linea)));
+      wrap.appendChild(header); wrap.appendChild(body); board.appendChild(wrap);
+      return;
+    }
+
+    // Columna especial: Desarrollo Sostenible — solo se rendea con subgrupos que SI tienen retos
+    header.innerHTML = `<div class="col-header-top"><div class="col-icon"><i class="${col.linea.icon}"></i></div><span class="col-badge">${col.total}</span></div><div class="col-name">${col.linea.key}</div>`;
+    const body = document.createElement("div"); body.className = "col-body";
+
+    col.subgrupos.forEach(({ sub, retos }) => {
+      const section = document.createElement("div"); section.className = "sub-section";
+      const subHeader = document.createElement("div"); subHeader.className = "sub-section-header";
+      subHeader.style.background = sub.gradient;
+      subHeader.innerHTML = `<span class="sub-icon"><i class="${sub.icon}"></i> ${sub.key}</span><span class="sub-count">${retos.length}</span>`;
+      const subBody = document.createElement("div"); subBody.className = "sub-section-body";
+      retos.forEach(r => subBody.appendChild(createCard(r, sub)));
+      section.appendChild(subHeader);
+      section.appendChild(subBody);
+      body.appendChild(section);
+    });
+
+    wrap.appendChild(header); wrap.appendChild(body); board.appendChild(wrap);
+  });
+}
+
+function createCard(r, linea) {
+  const card = document.createElement("div");
+  card.className = "reto-card";
+  const retoName = (r.Reto || "").trim();
+  const entregablesList = Array.isArray(r.EntregablesList) && r.EntregablesList.length
+    ? r.EntregablesList
+    : ((r.Entregable || "").trim() ? [(r.Entregable || "").trim()] : []);
+  const indicador = (r.Indicador || "").trim();
+  const esProyecto = r.EsProyecto;
+  const objetivo = (r["Objetivo PDI"] || "").trim();
+  const areaResp = (r.Area || "").trim();
+  let badge = "";
+  if (esProyecto) {
+    badge += `<span class="badge-proyecto" style="background:${linea.badgeBg};color:${linea.color}"><i class="fa-solid fa-rocket" style="font-size:9px"></i> Proyecto</span>`;
+  }
+  if (r._mergedCount && r._mergedCount > 0) {
+    const n = r._mergedCount;
+    const tip = `Se consolidaron ${n} reto${n > 1 ? "s" : ""} similar${n > 1 ? "es" : ""} en esta unidad (se conserva el más completo).`;
+    badge += `<span class="badge-merged" title="${escHtml(tip)}"><i class="fa-solid fa-object-group" style="font-size:9px"></i> +${n} similar${n > 1 ? "es" : ""}</span>`;
+  }
+  const metaItems = [];
+  if (shouldShowAreaInCard() && areaResp) {
+    metaItems.push(`<div class="meta-row"><i class="fa-solid fa-building meta-icon"></i><div class="meta-text"><strong>Área responsable</strong>${escHtml(areaResp)}</div></div>`);
+  }
+  if (objetivo) metaItems.push(`<div class="meta-row"><i class="fa-solid fa-crosshairs meta-icon"></i><div class="meta-text"><strong>Objetivo PDI</strong>${escHtml(objetivo)}</div></div>`);
+  if (entregablesList.length === 1) {
+    metaItems.push(`<div class="meta-row"><i class="fa-solid fa-box meta-icon"></i><div class="meta-text"><strong>Entregable</strong>${escHtml(entregablesList[0])}</div></div>`);
+  } else if (entregablesList.length > 1) {
+    const items = entregablesList.map(e => `<li>${escHtml(e)}</li>`).join("");
+    metaItems.push(`<div class="meta-row"><i class="fa-solid fa-box meta-icon"></i><div class="meta-text"><strong>Entregables</strong><ul class="meta-list">${items}</ul></div></div>`);
+  }
+  if (indicador) metaItems.push(`<div class="meta-row"><i class="fa-solid fa-chart-simple meta-icon"></i><div class="meta-text"><strong>Indicador</strong>${escHtml(indicador)}</div></div>`);
+  const meta = metaItems.length ? `<div class="reto-meta">${metaItems.join("")}</div>` : "";
+  const badgesHtml = badge ? `<div class="reto-badges">${badge}</div>` : "";
+  card.innerHTML = `<div class="reto-card-top"><div class="reto-name">${escHtml(retoName)}</div>${badgesHtml}</div>${meta}`;
+  card.style.borderLeft = `3px solid ${linea.color}`;
+  return card;
+}
+
+// ─── EXPORT PDF (texto seleccionable, estilo del dashboard, máx. 2 páginas) ───
+function exportPDF() {
+  const btn = document.querySelector(".btn-export");
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generando...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    try {
+      const filtered = getFiltered();
+      const { unidad: uPdf, area: aPdf } = getFilterState();
+      const unidad = uPdf || "Todas";
+      const area = activeView === "unidad_linea" ? "—" : (aPdf || "Todas");
+      const filename = `PDI_${unidad.replace(/\s+/g, "_")}_${area.replace(/\s+/g, "_")}_2026-2030`;
+
+      const boardEl = document.getElementById("board");
+      const isDesglose = activeView === "desglose";
+
+      if (isDesglose) {
+        // ── Desglose PDF: render table directly (landscape) ──
+        const tableHtml = boardEl.querySelector(".desglose-container")
+          ? boardEl.querySelector(".desglose-container").outerHTML
+          : "<p>No hay datos</p>";
+
+        const heroClone = document.querySelector(".hero-inner").cloneNode(true);
+        heroClone.classList.add("pdf-hero");
+
+        const styles = document.querySelector("style").innerHTML;
+        const printHtml = `<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<title>${escHtml(filename)}</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  @page { size: A4 landscape; margin: 5mm 6mm; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 297mm;
+    font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+    font-size: 7.5pt;
+    color: #0F172A;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  ${styles}
+  .pdf-desglose-wrap { width: 100%; padding: 0; }
+  .pdf-desglose-wrap .desglose-container {
+    box-shadow: none;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+  }
+  .pdf-desglose-wrap .desglose-table { font-size: 6.5pt; min-width: 0; width: 100%; table-layout: auto; }
+  .pdf-desglose-wrap .desglose-table thead th { padding: 3px 4px; font-size: 6pt; }
+  .pdf-desglose-wrap .desglose-table tbody td { padding: 2px 4px; }
+  .pdf-desglose-wrap .desglose-table .col-fecha { white-space: nowrap; }
+  .pdf-desglose-wrap .gantt-cell { min-width: 0 !important; padding: 2px 4px !important; }
+  .pdf-desglose-wrap .reto-group-row td { background: color-mix(in srgb, var(--line-color) 8%, white) !important; }
+  .pdf-footer {
+    text-align: center;
+    font-size: 7pt;
+    color: #94A3B8;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #E2E8F0;
+  }
+  @media print {
+    html, body { background: #fff; }
+    .pdf-hint { display: none !important; }
+  }
+</style>
+</head>
+<body class="pdf-doc">
+  <p class="pdf-hint" style="margin:0 0 8px;font-size:9pt;color:#64748B;background:#EFF6FF;padding:8px 10px;border-radius:6px;border:1px solid #BAE6FD;">
+    Al guardar como PDF, active <strong>Gráficos de fondo</strong> en el diálogo de impresión para conservar los colores.
+  </p>
+  <div class="pdf-desglose-wrap">
+    ${heroClone.outerHTML}
+    ${tableHtml}
+    <div class="pdf-footer">Politécnico Grancolombiano · Plan de Desarrollo Institucional 2026–2030 · Dashboard Ejecutivo</div>
+  </div>
+  <script>
+    setTimeout(function() { window.focus(); window.print(); }, 500);
+  <\/script>
+</body></html>`;
+
+        const win = window.open("", "_blank", "width=1100,height=800,menubar=no,toolbar=no,location=no,status=no");
+        if (!win) {
+          alert("Permita ventanas emergentes para generar el PDF, o use Ctrl+P en el dashboard.");
+          btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Exportar PDF';
+          btn.disabled = false;
+          return;
+        }
+        win.document.open();
+        win.document.write(printHtml);
+        win.document.close();
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Exportar PDF';
+          btn.disabled = false;
+        }, 2500);
+        return;
+      }
+
+      const printBoard = boardEl.cloneNode(true);
+      printBoard.id = "pdf-board";
+      printBoard.classList.add("pdf-board");
+
+      printBoard.querySelectorAll(".col-wrap").forEach(w => {
+        if (w.querySelector(".empty-state")) w.remove();
+      });
+
+      printBoard.style.display = "";
+      printBoard.style.gridTemplateColumns = "";
+      printBoard.style.maxWidth = "100%";
+      const colCount = printBoard.querySelectorAll(".col-wrap").length || 1;
+      printBoard.style.setProperty("--pdf-cols", String(colCount));
+
+      const heroClone = document.querySelector(".hero-inner").cloneNode(true);
+      heroClone.classList.add("pdf-hero");
+
+      const styles = document.querySelector("style").innerHTML;
+      const printHtml = `<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<title>${escHtml(filename)}</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  @page { size: landscape; margin: 8mm 7mm; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    color: #0F172A;
+    background: #F4F6FA;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  ${styles}
+  .pdf-scale-wrap { width: 100%; padding: 0; }
+  .pdf-doc .header, .pdf-doc .filters-bar, .pdf-doc .board:not(.pdf-board),
+  .pdf-doc .header-actions, .pdf-doc .btn-export, .pdf-doc .btn-excel { display: none !important; }
+  @media print {
+    html, body { background: #fff; }
+    .pdf-hint { display: none !important; }
+    .pdf-scale-wrap { overflow: visible; }
+    .pdf-doc .pdf-board { display: grid !important; }
+  }
+</style>
+</head>
+<body class="pdf-doc">
+  <p class="pdf-hint" style="margin:0 0 8px;font-size:9pt;color:#64748B;background:#EFF6FF;padding:8px 10px;border-radius:6px;border:1px solid #BAE6FD;">
+    Al guardar como PDF, active <strong>Gráficos de fondo</strong> en el diálogo de impresión para conservar los colores del dashboard. El texto será seleccionable (no es imagen).
+  </p>
+  <div id="pdf-scale-wrap" class="pdf-scale-wrap">
+    ${heroClone.outerHTML}
+    ${printBoard.outerHTML}
+    <div class="pdf-footer">Politécnico Grancolombiano · Plan de Desarrollo Institucional 2026–2030 · Dashboard Ejecutivo</div>
+  </div>
+  <script>
+    var pdfSourceHtml = "";
+
+    function pageHeightPx() {
+      return (210 - 16) * 96 / 25.4;
+    }
+
+    function setPdfScale(s) {
+      document.documentElement.style.setProperty("--pdf-scale", String(s));
+    }
+
+    function measureEl(el) {
+      return el ? el.getBoundingClientRect().height : 0;
+    }
+
+    function savePdfSource() {
+      var wrap = document.getElementById("pdf-scale-wrap");
+      if (wrap) pdfSourceHtml = wrap.outerHTML;
+    }
+
+    function restorePdfSource() {
+      if (!pdfSourceHtml) return;
+      var tmp = document.createElement("div");
+      tmp.innerHTML = pdfSourceHtml;
+      var cur = document.getElementById("pdf-scale-wrap");
+      if (cur) cur.replaceWith(tmp.firstElementChild);
+    }
+
+    // Paginación reconoce dos tipos de columnas:
+    //  - "linea":  body con .reto-card directos.
+    //  - "ds":     body con .sub-section { .sub-section-header + .sub-section-body > .reto-card }
+    function colHasContent(c) {
+      if (c.kind === "ds") return c.subSections.some(function(s) { return s.cards.length > 0; });
+      return c.cards.length > 0;
+    }
+
+    function splitColumnsIntoPages(board, availP1) {
+      var cols = board.querySelectorAll(".col-wrap");
+      var p1 = [], p2 = [];
+      var gap = 5;
+
+      cols.forEach(function(col) {
+        var header = col.querySelector(".col-header");
+        var headerH = measureEl(header);
+        var subSections = Array.from(col.querySelectorAll(".sub-section"));
+
+        if (subSections.length > 0) {
+          // Columna Desarrollo Sostenible: paginar por subsección, intentando
+          // mantener cada subsección entera en la misma página.
+          var used = headerH + gap;
+          var p1Subs = [], p2Subs = [];
+          var page1Full = false;
+
+          subSections.forEach(function(sub) {
+            var subHeader = sub.querySelector(".sub-section-header");
+            var subCards = Array.from(sub.querySelectorAll(".reto-card"));
+            var subHeaderH = measureEl(subHeader);
+
+            if (page1Full) {
+              p2Subs.push({
+                header: subHeader.cloneNode(true),
+                cards: subCards.map(function(c) { return c.cloneNode(true); }),
+                continued: false
+              });
+              return;
+            }
+
+            // Tamaño total estimado de esta subsección completa
+            var subUsedFull = subHeaderH + gap + subCards.reduce(function(s, c) {
+              return s + measureEl(c) + gap;
+            }, 0);
+
+            if (used + subUsedFull <= availP1) {
+              // Toda la subsección cabe en la página 1
+              p1Subs.push({
+                header: subHeader.cloneNode(true),
+                cards: subCards.map(function(c) { return c.cloneNode(true); }),
+                continued: false
+              });
+              used += subUsedFull;
+              return;
+            }
+
+            // No cabe entera → dividir por card
+            var c1 = [], c2 = [];
+            var subUsed = subHeaderH + gap;
+            subCards.forEach(function(card) {
+              var h = measureEl(card) + gap;
+              if (c2.length === 0 && used + subUsed + h <= availP1) {
+                c1.push(card.cloneNode(true));
+                subUsed += h;
+              } else {
+                c2.push(card.cloneNode(true));
+              }
+            });
+
+            if (c1.length > 0) {
+              p1Subs.push({
+                header: subHeader.cloneNode(true),
+                cards: c1,
+                continued: c2.length > 0
+              });
+              used += subUsed;
+            }
+            if (c2.length > 0) {
+              p2Subs.push({
+                header: subHeader.cloneNode(true),
+                cards: c2,
+                continued: c1.length > 0
+              });
+            }
+            page1Full = true;
+          });
+
+          p1.push({ kind: "ds", header: header.cloneNode(true), subSections: p1Subs, cards: [], continued: false });
+          p2.push({ kind: "ds", header: header.cloneNode(true), subSections: p2Subs, cards: [], continued: p1Subs.some(function(s){return s.cards.length>0;}) && p2Subs.some(function(s){return s.cards.length>0;}) });
+          return;
+        }
+
+        // Columna estándar
+        var cards = Array.from(col.querySelectorAll(".reto-card"));
+        var used2 = headerH + gap;
+        var c1 = [], c2 = [];
+
+        cards.forEach(function(card) {
+          var h = measureEl(card) + gap;
+          if (c2.length === 0 && used2 + h <= availP1) {
+            c1.push(card.cloneNode(true));
+            used2 += h;
+          } else {
+            c2.push(card.cloneNode(true));
+          }
+        });
+
+        if (c1.length === 0 && c2.length > 0 && headerH + gap + measureEl(cards[0]) <= availP1) {
+          c1.push(c2.shift());
+        }
+
+        p1.push({ kind: "linea", header: header.cloneNode(true), cards: c1, continued: false });
+        p2.push({ kind: "linea", header: header.cloneNode(true), cards: c2, continued: c1.length > 0 && c2.length > 0 });
+      });
+
+      return { p1: p1, p2: p2 };
+    }
+
+    function buildColWrap(data) {
+      var wrap = document.createElement("div");
+      wrap.className = "col-wrap";
+      wrap.appendChild(data.header);
+      var body = document.createElement("div");
+      body.className = "col-body";
+
+      if (data.kind === "ds" && data.subSections) {
+        data.subSections.forEach(function(sub) {
+          if (!sub.cards.length) return;
+          var section = document.createElement("div");
+          section.className = "sub-section";
+          section.appendChild(sub.header);
+          var subBody = document.createElement("div");
+          subBody.className = "sub-section-body";
+          sub.cards.forEach(function(c) { subBody.appendChild(c); });
+          section.appendChild(subBody);
+          if (sub.continued) {
+            var lbl = document.createElement("div");
+            lbl.className = "pdf-page-label";
+            lbl.textContent = "(continúa)";
+            section.appendChild(lbl);
+          }
+          body.appendChild(section);
+        });
+      } else {
+        data.cards.forEach(function(c) { body.appendChild(c); });
+      }
+      wrap.appendChild(body);
+      if (data.continued) {
+        var lbl = document.createElement("div");
+        lbl.className = "pdf-page-label";
+        lbl.textContent = "(continúa)";
+        wrap.appendChild(lbl);
+      }
+      return wrap;
+    }
+
+    function buildBoard(colsData) {
+      var board = document.createElement("div");
+      board.className = "pdf-board";
+      colsData.forEach(function(col) {
+        if (!colHasContent(col)) return;
+        board.appendChild(buildColWrap(col));
+      });
+      return board;
+    }
+
+    function paginatePdf() {
+      var hint = document.querySelector(".pdf-hint");
+      if (hint) hint.style.display = "none";
+
+      var wrap = document.getElementById("pdf-scale-wrap");
+      var hero = wrap.querySelector(".pdf-hero");
+      var board = wrap.querySelector(".pdf-board");
+      var footer = wrap.querySelector(".pdf-footer");
+      if (!hero || !board) return;
+
+      var colCount = board.querySelectorAll(".col-wrap").length || 1;
+      var pad = 14;
+      void document.body.offsetHeight;
+
+      var heroH = measureEl(hero);
+      var footerH = measureEl(footer);
+      var availP1 = pageHeightPx() - heroH - pad;
+
+      var split = splitColumnsIntoPages(board, availP1);
+      var hasP2 = split.p2.some(function(c) { return colHasContent(c); });
+
+      var page1 = document.createElement("div");
+      page1.className = "pdf-page";
+      page1.appendChild(hero.cloneNode(true));
+      var b1 = buildBoard(split.p1);
+      b1.style.setProperty("--pdf-cols", String(colCount));
+      if (b1.children.length) page1.appendChild(b1);
+
+      var root = document.createElement("div");
+      root.id = "pdf-scale-wrap";
+      root.className = "pdf-scale-wrap";
+      root.appendChild(page1);
+
+      if (hasP2) {
+        var page2 = document.createElement("div");
+        page2.className = "pdf-page";
+        var b2 = buildBoard(split.p2);
+        b2.style.setProperty("--pdf-cols", String(colCount));
+        if (b2.children.length) page2.appendChild(b2);
+        page2.appendChild(footer.cloneNode(true));
+        root.appendChild(page2);
+      } else {
+        page1.appendChild(footer.cloneNode(true));
+      }
+
+      wrap.replaceWith(root);
+    }
+
+    function layoutOverflows() {
+      var pageH = pageHeightPx();
+      return Array.from(document.querySelectorAll(".pdf-page")).some(function(p) {
+        return p.scrollHeight > pageH + 10;
+      });
+    }
+
+    function optimizeScale() {
+      var lo = 0.48, hi = 1.0;
+      for (var i = 0; i < 14; i++) {
+        var mid = (lo + hi) / 2;
+        restorePdfSource();
+        setPdfScale(mid);
+        paginatePdf();
+        void document.body.offsetHeight;
+        if (!layoutOverflows() && document.querySelectorAll(".pdf-page").length <= 2) lo = mid;
+        else hi = mid;
+      }
+      restorePdfSource();
+      setPdfScale(lo);
+      paginatePdf();
+    }
+
+    function waitForFonts() {
+      if (document.fonts && document.fonts.ready) return document.fonts.ready;
+      return new Promise(function(r) { setTimeout(r, 600); });
+    }
+
+    savePdfSource();
+    waitForFonts().then(function() {
+      optimizeScale();
+      setTimeout(function() {
+        window.focus();
+        window.print();
+      }, 500);
+    });
+  <\/script>
+</body></html>`;
+
+      const win = window.open("", "_blank", "width=1100,height=800,menubar=no,toolbar=no,location=no,status=no");
+      if (!win) {
+        alert("Permita ventanas emergentes para generar el PDF, o use Ctrl+P en el dashboard.");
+        btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Exportar PDF';
+        btn.disabled = false;
+        return;
+      }
+      win.document.open();
+      win.document.write(printHtml);
+      win.document.close();
+    } catch (e) {
+      alert("Error al generar PDF: " + e.message);
+      btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Exportar PDF';
+      btn.disabled = false;
+    }
+
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Exportar PDF';
+      btn.disabled = false;
+    }, 2500);
+  }, 300);
+}
+
+function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function setView(view) {
+  if (activeView === view) return;
+  const prevView = activeView;
+  activeView = view;
+  document.querySelectorAll('.view-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.view === view));
+
+  const filterUnidadGroup = document.getElementById('filter-unidad-group');
+  const filterUnidadLineaGroup = document.getElementById('filter-unidad-linea-group');
+  const areaFilterGroup = document.getElementById('area-filter-group');
+
+  if (view === 'unidad_linea') {
+    filterUnidadGroup.style.display = 'none';
+    filterUnidadLineaGroup.style.display = 'flex';
+    areaFilterGroup.style.display = 'none';
+    populateUnidadLineaSelect();
+    const selU = document.getElementById('sel-unidad-linea');
+    if (selU && !selU.value && selU.options.length > 1) {
+      selU.selectedIndex = 1;
+    }
+  } else if (view === 'unidad') {
+    filterUnidadGroup.style.display = 'flex';
+    filterUnidadLineaGroup.style.display = 'none';
+    areaFilterGroup.style.display = 'none';
+    selectedArea = "";
+    const areaSelect = document.getElementById('sel-area');
+    if (areaSelect) areaSelect.value = "";
+  } else if (view === 'desglose') {
+    filterUnidadGroup.style.display = 'none';
+    filterUnidadLineaGroup.style.display = 'none';
+    areaFilterGroup.style.display = 'flex';
+    populateAreasDesglose();
+    document.getElementById('sel-unidad').value = "";
+  } else if (view === 'avance') {
+    filterUnidadGroup.style.display = 'none';
+    filterUnidadLineaGroup.style.display = 'none';
+    areaFilterGroup.style.display = 'flex';
+    populateAreasDesglose();
+    document.getElementById('sel-unidad').value = "";
+  } else {
+    // lineas tab
+    filterUnidadGroup.style.display = 'flex';
+    filterUnidadLineaGroup.style.display = 'none';
+    areaFilterGroup.style.display = 'flex';
+  }
+
+  if (view !== 'unidad_linea' && view !== 'desglose' && view !== 'avance') {
+    populateAreas(document.getElementById('sel-unidad').value);
+  }
+  renderBoard();
+}
+
+function getUniqueRetosForUnidad(data) {
+  const indexByKey = new Map();
+  const result = [];
+  for (const row of data) {
+    const retoKey = (row.Reto || "").trim().toLowerCase();
+    if (!retoKey) continue;
+    if (!indexByKey.has(retoKey)) {
+      const merged = Object.assign({}, row, { EntregablesList: [] });
+      const entregable = (row.Entregable || "").trim();
+      if (entregable) merged.EntregablesList.push(entregable);
+      indexByKey.set(retoKey, merged);
+      result.push(merged);
+    } else {
+      const existing = indexByKey.get(retoKey);
+      const entregable = (row.Entregable || "").trim();
+      if (entregable && !existing.EntregablesList.includes(entregable)) {
+        existing.EntregablesList.push(entregable);
+      }
+    }
+  }
+  return result;
+}
+
+function getUnidadGroups(data) {
+  const { unidad, area } = getFilterState();
+  if (!unidad) {
+    const grupos = [...new Set(data.map(r => r.Unidad).filter(Boolean))].sort();
+    return grupos.map(u => ({ header: u, items: getUniqueRetosForUnidad(data.filter(r => normalizeText(r.Unidad) === normalizeText(u))) }));
+  }
+  const itemScope = data.filter(r => normalizeText(r.Unidad) === normalizeText(unidad));
+  if (!area) {
+    return [{ header: unidad, items: getUniqueRetosForUnidad(itemScope) }];
+  }
+  const mappedAreas = getAreasForUnidad(unidad);
+  const areas = area ? [area] : (mappedAreas.length ? mappedAreas : [...new Set(itemScope.map(r => r.Area).filter(Boolean))].sort());
+  return areas.map(a => ({ header: a, items: getUniqueRetosForUnidad(itemScope.filter(r => normalizeText(r.Area) === normalizeText(a))) })).filter(g => g.items.length);
+}
+
+// ─── Desglose Retos ─────────────────────────────────────────────────────────
+const AREAS_DESGLOSE = [
+  "GERENCIA DE PLANEACIÓN (SGC)",
+  "GERENCIA DE PLANEACIÓN (DIRECCIONAMIENTO ESTRATÉGICO)",
+  "GERENCIA DE PLANEACIÓN (SGA)",
+  "GERENCIA DE PLANEACIÓN (RIESGOS)"
+];
+
+function populateAreasDesglose() {
+  const sel = document.getElementById("sel-area");
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">Todas las Áreas</option>';
+  AREAS_DESGLOSE.forEach(a => {
+    const opt = document.createElement("option");
+    opt.value = a;
+    opt.textContent = a;
+    sel.appendChild(opt);
+  });
+  if (AREAS_DESGLOSE.includes(prev)) sel.value = prev;
+}
+
+function parseExcelDate(val) {
+  if (!val) return null;
+  if (val instanceof Date && !isNaN(val)) return val;
+  if (typeof val === "number") {
+    if (val > 40000 && val < 80000) {
+      const offset = new Date().getTimezoneOffset() * 60000;
+      const d = new Date((val - 25569) * 86400000 + offset);
+      if (!isNaN(d)) return d;
+    }
+  }
+  const s = String(val).trim();
+  if (!s) return null;
+  // Try numeric string (Excel serial date)
+  const num = Number(s);
+  if (!isNaN(num) && num > 40000 && num < 80000) {
+    const offset = new Date().getTimezoneOffset() * 60000;
+    const d = new Date((num - 25569) * 86400000 + offset);
+    if (!isNaN(d)) return d;
+  }
+  let d = new Date(s);
+  if (!isNaN(d) && d.getFullYear() >= 2024) return d;
+  const parts = s.split(/[\/\-\.]/);
+  if (parts.length === 3) {
+    d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (!isNaN(d) && d.getFullYear() >= 2024) return d;
+    d = new Date(+parts[2], +parts[1] - 1, +parts[0]);
+    if (!isNaN(d) && d.getFullYear() >= 2024) return d;
+  }
+  return null;
+}
+
+function formatFecha(d) {
+  if (!d || isNaN(d)) return "";
+  const meses = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+  return d.getDate() + " " + meses[d.getMonth()] + " " + d.getFullYear();
+}
+
+function getGanttFraction(d) {
+  if (!d) return -1;
+  if (d.getFullYear() !== 2026) return -1;
+  return d.getMonth() + d.getDate() / 30.44;
+}
+
+function renderDesgloseRetos() {
+  const board = document.getElementById("board");
+  const area = document.getElementById("sel-area").value;
+  const filtered = getFiltered();
+
+  // Lookup de colores e iconos por línea PDI
+  const lineaLookup = {};
+  LINEAS.forEach(l => { lineaLookup[l.key] = l; });
+  LINEA_DESARROLLO_SOSTENIBLE.subgroups.forEach(sg => { lineaLookup[sg.key] = sg; });
+
+  // Agrupar: LineaPDIKey → Reto → Actividades
+  const lineaGroups = new Map();
+  filtered.forEach(row => {
+    if (area && normalizeText(row.Area) !== normalizeText(area)) return;
+    const lk = row.LineaPDIKey;
+    if (!lk) return;
+    if (!lineaGroups.has(lk)) {
+      lineaGroups.set(lk, { lineaKey: lk, retoMap: new Map() });
+    }
+    const lg = lineaGroups.get(lk);
+    const retoKey = (row.Reto || "").trim().toLowerCase();
+    if (!retoKey) return;
+    if (!lg.retoMap.has(retoKey)) {
+      lg.retoMap.set(retoKey, {
+        Reto: row.Reto,
+        "Objetivo PDI": row["Objetivo PDI"] || "",
+        DesarrolloSostenible: row.DesarrolloSostenible || "",
+        Indicador: row.Indicador || "",
+        activities: []
+      });
+    }
+    const entry = lg.retoMap.get(retoKey);
+    const descKey = (row.Descripcion || "").trim().toLowerCase();
+    let act = entry.activities.find(a => (a.Descripcion || "").trim().toLowerCase() === descKey);
+    if (!act) {
+      act = {
+        Descripcion: row.Descripcion || "",
+        FechaInicio: row.FechaInicio,
+        FechaFin: row.FechaFin,
+        EntregablesList: [],
+        firstDate: parseExcelDate(row.FechaInicio),
+        lastDate: parseExcelDate(row.FechaFin)
+      };
+      entry.activities.push(act);
+    }
+    if (row.Entregable) {
+      const norm = row.Entregable.toLowerCase().trim();
+      if (!act.EntregablesList.some(e => e.toLowerCase().trim() === norm)) {
+        act.EntregablesList.push(row.Entregable);
+      }
+    }
+    const ds = parseExcelDate(row.FechaInicio);
+    const de = parseExcelDate(row.FechaFin);
+    if (ds && (!act.firstDate || ds < act.firstDate)) { act.firstDate = ds; act.FechaInicio = row.FechaInicio; }
+    if (de && (!act.lastDate || de > act.lastDate)) { act.lastDate = de; act.FechaFin = row.FechaFin; }
+  });
+
+  // Ordenar líneas según el orden canónico
+  const orderedLineas = [];
+  const addedLineaKeys = new Set();
+  LINEAS.forEach(l => {
+    if (lineaGroups.has(l.key) && !addedLineaKeys.has(l.key)) {
+      orderedLineas.push({ def: l, grupo: lineaGroups.get(l.key) });
+      addedLineaKeys.add(l.key);
+    }
+  });
+  LINEA_DESARROLLO_SOSTENIBLE.subgroups.forEach(sg => {
+    if (lineaGroups.has(sg.key) && !addedLineaKeys.has(sg.key)) {
+      orderedLineas.push({ def: sg, grupo: lineaGroups.get(sg.key) });
+      addedLineaKeys.add(sg.key);
+    }
+  });
+
+  const months = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+
+  if (orderedLineas.length === 0) {
+    board.style.display = "block";
+    board.innerHTML = `<div class="desglose-empty"><i class="fa-regular fa-circle-dot"></i><p>No hay retos para los filtros seleccionados</p></div>`;
+    return;
+  }
+
+  let html = `<div class="desglose-container"><table class="desglose-table"><thead><tr>
+    <th style="width:30px">#</th>
+    <th>Nombre del reto / Actividades</th>
+    <th style="width:100px">Fecha Inicio</th>
+    <th style="width:100px">Fecha Fin</th>
+    <th style="width:80px">% Avance</th>
+    <th style="min-width:220px">Observación (DetalleSeguimiento)</th>
+    <th style="min-width:300px">Cronograma 2026</th>
+  </tr></thead><tbody>`;
+
+  let retoCounter = 0;
+
+  orderedLineas.forEach(({ def: lineaDef, grupo }) => {
+    const gradient = lineaDef.gradient;
+    const icon = lineaDef.icon;
+    const defLabel = lineaDef.dsGroup ? lineaDef.dsGroup + " - " + lineaDef.key : lineaDef.key;
+    const lineColor = lineaDef.color;
+
+    // ── Fila cabecera de Línea PDI ──
+    const totalActividades = [...grupo.retoMap.values()].reduce((s, r) => s + r.activities.length, 0);
+    html += `<tr class="linea-section-row">
+      <td colspan="7" style="padding:8px 12px;font-weight:700;font-size:13px;background:${gradient}">
+        <i class="${icon}" style="margin-right:8px"></i> ${defLabel}
+        <span style="opacity:0.7;font-weight:400;font-size:11px;margin-left:8px">
+          ${grupo.retoMap.size} reto(s) · ${totalActividades} activ.
+        </span>
+      </td>
+    </tr>`;
+
+    // ── Retos dentro de esta línea ──
+    const retos = [...grupo.retoMap.values()];
+    retos.forEach(r => {
+      // Ordenar actividades por fecha de inicio ascendente
+      r.activities.sort((a, b) => {
+        const A = (a.Descripcion || "").includes("Implementación de la IA");
+        const B = (b.Descripcion || "").includes("Implementación de la IA");
+        if (A !== B) return A ? 1 : -1;
+        if (!a.firstDate && !b.firstDate) return 0;
+        if (!a.firstDate) return 1;
+        if (!b.firstDate) return -1;
+        return a.firstDate - b.firstDate;
+      });
+
+      retoCounter++;
+
+      // Fechas consolidadas del reto
+      let retoFirst = null, retoLast = null;
+      r.activities.forEach(a => {
+        if (a.firstDate && (!retoFirst || a.firstDate < retoFirst)) retoFirst = a.firstDate;
+        if (a.lastDate && (!retoLast || a.lastDate > retoLast)) retoLast = a.lastDate;
+      });
+
+      // Gantt bar consolidada del reto
+      let ganttRetoHtml = "";
+      if (retoFirst && retoLast && retoFirst <= retoLast) {
+        const sFrac = getGanttFraction(retoFirst);
+        const eFrac = getGanttFraction(retoLast);
+        if (sFrac >= 0 && eFrac >= sFrac) {
+          const left = (sFrac / 12) * 100;
+          const width = Math.max(2, ((eFrac - sFrac + 0.5) / 12) * 100);
+          ganttRetoHtml = `<div class="gantt-header">${months.map(m => `<span class="gantt-month-label">${m}</span>`).join("")}</div><div class="gantt-track"><div class="gantt-bar gantt-bar-reto" style="left:${left}%;width:${width}%"></div></div>`;
+        }
+      }
+
+      html += `<tr class="reto-group-row" style="--line-color:${lineColor}">
+        <td style="text-align:center;font-weight:700">${retoCounter}</td>
+        <td class="col-reto"><strong>${escHtml(r.Reto)}</strong></td>
+        <td class="col-fecha">${retoFirst ? formatFecha(retoFirst) : ""}</td>
+        <td class="col-fecha">${retoLast  ? formatFecha(retoLast) : ""}</td>
+        <td class="col-avance-pct">
+          <input type="number" class="avance-input-pct" min="0" max="100" value="${(AVANCE_DATA[(r.Reto || "").trim().toLowerCase()] || {pct:0}).pct}"
+            onchange="updateAvance('${escHtml((r.Reto || "").trim().toLowerCase()).replace(/'/g, "\\'")}', 'pct', this.value)">
+        </td>
+        <td class="col-avance-obs">
+          <input type="text" class="avance-input-obs" value="${escHtml((AVANCE_DATA[(r.Reto || "").trim().toLowerCase()] || {observacion:""}).observacion)}"
+            placeholder="Observación..."
+            onchange="updateAvance('${escHtml((r.Reto || "").trim().toLowerCase()).replace(/'/g, "\\'")}', 'observacion', this.value)">
+        </td>
+        <td class="gantt-cell">${ganttRetoHtml || ""}</td>
+      </tr>`;
+
+      // Actividades hijas
+      r.activities.forEach(act => {
+        const actHtml = act.Descripcion
+          ? escHtml(act.Descripcion)
+          : "<span style='color:#94A3B8'>—</span>";
+        const fIni = act.firstDate ? formatFecha(act.firstDate) : "";
+        const fFin = act.lastDate  ? formatFecha(act.lastDate) : "";
+
+        let ganttActHtml = "";
+        if (act.firstDate && act.lastDate && act.firstDate <= act.lastDate) {
+          const sFrac = getGanttFraction(act.firstDate);
+          const eFrac = getGanttFraction(act.lastDate);
+          if (sFrac >= 0 && eFrac >= sFrac) {
+            const left = (sFrac / 12) * 100;
+            const width = Math.max(2, ((eFrac - sFrac + 0.5) / 12) * 100);
+            ganttActHtml = `<div class="gantt-header">${months.map(m => `<span class="gantt-month-label">${m}</span>`).join("")}</div><div class="gantt-track"><div class="gantt-bar gantt-bar-act" style="left:${left}%;width:${width}%"></div></div>`;
+          }
+        }
+
+        html += `<tr>
+          <td></td>
+          <td class="col-actividades" style="padding-left:24px;font-size:12px">${actHtml}</td>
+          <td class="col-fecha">${fIni}</td>
+          <td class="col-fecha">${fFin}</td>
+          <td></td>
+          <td></td>
+          <td class="gantt-cell">${ganttActHtml || ""}</td>
+        </tr>`;
+      });
+    });
+  });
+
+  html += "</tbody></table></div>";
+  board.style.display = "block";
+  board.style.gridTemplateColumns = "none";
+  board.innerHTML = html;
+}
+
+function renderAvanceRetos() {
+  const board = document.getElementById("board");
+  const area = document.getElementById("sel-area").value;
+  const filtered = getFiltered();
+
+  const lineaGroups = new Map();
+  filtered.forEach(row => {
+    if (area && normalizeText(row.Area) !== normalizeText(area)) return;
+    const lk = row.LineaPDIKey;
+    if (!lk) return;
+    if (!lineaGroups.has(lk)) {
+      lineaGroups.set(lk, { lineaKey: lk, retoMap: new Map() });
+    }
+    const lg = lineaGroups.get(lk);
+    const retoKey = (row.Reto || "").trim().toLowerCase();
+    if (!retoKey) return;
+    if (!lg.retoMap.has(retoKey)) {
+      lg.retoMap.set(retoKey, {
+        Reto: row.Reto,
+        "Objetivo PDI": row["Objetivo PDI"] || "",
+        DesarrolloSostenible: row.DesarrolloSostenible || "",
+        Indicador: row.Indicador || "",
+        Area: row.Area || "",
+        Unidad: row.Unidad || "",
+        LineaPDIKey: row.LineaPDIKey,
+        activities: []
+      });
+    }
+    const entry = lg.retoMap.get(retoKey);
+    const descKey = (row.Descripcion || "").trim().toLowerCase();
+    let act = entry.activities.find(a => (a.Descripcion || "").trim().toLowerCase() === descKey);
+    if (!act) {
+      act = {
+        Descripcion: row.Descripcion || "",
+        FechaInicio: row.FechaInicio,
+        FechaFin: row.FechaFin,
+        firstDate: parseExcelDate(row.FechaInicio),
+        lastDate: parseExcelDate(row.FechaFin)
+      };
+      entry.activities.push(act);
+    }
+    const ds = parseExcelDate(row.FechaInicio);
+    const de = parseExcelDate(row.FechaFin);
+    if (ds && (!act.firstDate || ds < act.firstDate)) { act.firstDate = ds; }
+    if (de && (!act.lastDate || de > act.lastDate)) { act.lastDate = de; }
+  });
+
+  const orderedLineas = [];
+  const addedLineaKeys = new Set();
+  LINEAS.forEach(l => {
+    if (lineaGroups.has(l.key) && !addedLineaKeys.has(l.key)) {
+      orderedLineas.push({ def: l, grupo: lineaGroups.get(l.key) });
+      addedLineaKeys.add(l.key);
+    }
+  });
+  LINEA_DESARROLLO_SOSTENIBLE.subgroups.forEach(sg => {
+    if (lineaGroups.has(sg.key) && !addedLineaKeys.has(sg.key)) {
+      orderedLineas.push({ def: sg, grupo: lineaGroups.get(sg.key) });
+      addedLineaKeys.add(sg.key);
+    }
+  });
+
+  if (orderedLineas.length === 0) {
+    board.style.display = "block";
+    board.innerHTML = `<div class="desglose-empty"><i class="fa-regular fa-circle-dot"></i><p>No hay retos para los filtros seleccionados</p></div>`;
+    return;
+  }
+
+  let html = `<div class="avance-container"><table class="avance-table"><thead><tr>
+    <th style="width:30px">#</th>
+    <th style="min-width:160px">Línea PDI</th>
+    <th style="min-width:200px">Retos</th>
+    <th style="width:90px">% Avance</th>
+    <th style="min-width:250px">Observación (DetalleSeguimiento)</th>
+  </tr></thead><tbody>`;
+
+  let retoCounter = 0;
+
+  orderedLineas.forEach(({ def: lineaDef, grupo }) => {
+    const gradient = lineaDef.gradient;
+    const icon = lineaDef.icon;
+    const defLabel = lineaDef.dsGroup ? lineaDef.dsGroup + " - " + lineaDef.key : lineaDef.key;
+
+    const retos = [...grupo.retoMap.values()];
+    const totalRetos = retos.length;
+
+    html += `<tr class="linea-section-row" style="background:${gradient}">
+      <td colspan="5" style="padding:8px 12px;font-weight:700;font-size:13px;color:white">
+        <i class="${icon}" style="margin-right:8px"></i> ${defLabel}
+        <span style="opacity:0.7;font-weight:400;font-size:11px;margin-left:8px">${totalRetos} reto(s)</span>
+      </td>
+    </tr>`;
+
+    retos.forEach(r => {
+      retoCounter++;
+      const retoKey = (r.Reto || "").trim().toLowerCase();
+      const avance = AVANCE_DATA[retoKey] || { pct: 0, observacion: "" };
+
+      html += `<tr class="reto-group-row" style="--line-color:${lineaDef.color}">
+        <td style="text-align:center;font-weight:700">${retoCounter}</td>
+        <td style="font-size:11px;color:var(--text-secondary)">${escHtml(defLabel)}</td>
+        <td class="col-reto"><strong>${escHtml(r.Reto)}</strong></td>
+        <td class="col-avance-pct">
+          <input type="number" class="avance-input-pct" min="0" max="100" value="${avance.pct}"
+            onchange="updateAvance('${escHtml(retoKey).replace(/'/g, "\\'")}', 'pct', this.value)">
+        </td>
+        <td class="col-avance-obs">
+          <input type="text" class="avance-input-obs" value="${escHtml(avance.observacion)}"
+            placeholder="Escriba una observación..."
+            onchange="updateAvance('${escHtml(retoKey).replace(/'/g, "\\'")}', 'observacion', this.value)">
+        </td>
+      </tr>`;
+    });
+  });
+
+  html += "</tbody></table></div>";
+  board.style.display = "block";
+  board.style.gridTemplateColumns = "none";
+  board.innerHTML = html;
+}
+
+function updateAvance(retoKey, field, value) {
+  if (!AVANCE_DATA[retoKey]) {
+    AVANCE_DATA[retoKey] = { pct: 0, observacion: "" };
+  }
+  if (field === 'pct') {
+    AVANCE_DATA[retoKey].pct = Math.min(100, Math.max(0, parseInt(value) || 0));
+  } else {
+    AVANCE_DATA[retoKey].observacion = value;
+  }
+}
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
